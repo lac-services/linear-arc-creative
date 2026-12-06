@@ -153,7 +153,7 @@ function ToolStream() {
 
 export default function Router() {
   return (
-    <section className='v2-sec v2-route' aria-labelledby='v2-route-title'>
+    <section className='v2-sec v2-route' id='models' aria-labelledby='v2-route-title'>
       <div className='la-wrap'>
         <header className='v2-head'>
           <h2 id='v2-route-title'>Every major AI model, on call for you.</h2>

@@ -164,6 +164,15 @@ export function BookingLauncher() {
   const sched = useSchedule()
   const nextDay = sched?.next?.day
 
+  // The floating "Roadmap Review" pill opens this same flow from anywhere on the page
+  useEffect(() => {
+    const onOpen = () => setOpen(true)
+
+    window.addEventListener('la:book', onOpen)
+
+    return () => window.removeEventListener('la:book', onOpen)
+  }, [])
+
   return (
     <div className='bk-launch'>
       <div className='bk-launch-top'>

@@ -5,6 +5,7 @@ import StackHero from '@/components/ui/stack-hero'
 import { Book } from '@/components/site/Sections'
 import Footer from '@/components/site/Footer'
 import OffscreenPause from '@/components/site/OffscreenPause'
+import PageGuide from '@/components/site/PageGuide'
 import Router from '@/components/v2/Router'
 import Gap from '@/components/v2/Gap'
 import Clock from '@/components/v2/Clock'
@@ -32,6 +33,7 @@ export default function Home() {
         </div>
       </main>
       <Footer />
+      <PageGuide />
       <OffscreenPause />
     </>
   )

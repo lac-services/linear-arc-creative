@@ -4,7 +4,7 @@ import Provably from '@/components/ui/provably'
 import type { ProvablyCredential } from '@/components/ui/provably'
 import { CTA } from './SiteNav'
 
-// Three sample setups, one per kind of help we give. Illustrations, not client work.
+// Sample setups, one per kind of help we give. Illustrations, not client work.
 const CREDENTIALS: ProvablyCredential[] = [
   {
     title: 'AI on your own documents',
@@ -29,6 +29,38 @@ const CREDENTIALS: ProvablyCredential[] = [
     accent: '#D9466F',
     icon: 'signature',
     skills: ['Passkeys and two-factor', 'Impersonation watch', 'Recovery plan', 'Quantum-safe settings']
+  },
+  {
+    title: 'Systems migration',
+    recipient: 'Legacy tools to Google Workspace',
+    before: 'Years of records stranded in old systems',
+    accent: '#2563EB',
+    icon: 'migrate',
+    skills: ['Data inventory', 'Mapped and verified transfer', 'Parallel run', 'Clean cutover']
+  },
+  {
+    title: 'Encryption by default',
+    recipient: 'Drive, mail and devices',
+    before: 'Sensitive files readable by anyone holding them',
+    accent: '#7C3AED',
+    icon: 'lock',
+    skills: ['Encryption at rest', 'Encrypted transport', 'Key custody plan', 'Post-quantum readiness']
+  },
+  {
+    title: 'Security posture review',
+    recipient: 'Accounts, devices and access',
+    before: 'Unknown exposure, unreviewed permissions',
+    accent: '#0E7490',
+    icon: 'shield',
+    skills: ['Threat model', 'Least-privilege access', 'Audit logging', 'Incident playbook']
+  },
+  {
+    title: 'Data sovereignty',
+    recipient: 'Your accounts, your keys',
+    before: 'Your data held on terms you never read',
+    accent: '#B45309',
+    icon: 'key',
+    skills: ['Ownership audit', 'Full data export', 'Retention policy', 'Vendor exit plan']
   }
 ]
 

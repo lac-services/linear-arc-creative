@@ -24,8 +24,10 @@ import {
   ArrowRightIcon,
   ArrowUpRightIcon,
   ClockIcon,
+  DatabaseZapIcon,
   FileSignatureIcon,
   GlobeIcon,
+  KeyRoundIcon,
   LockIcon,
   MenuIcon,
   NetworkIcon,
@@ -51,8 +53,8 @@ export interface ProvablyCredential {
   recipient: string
   /** Accent colour for this certificate (any CSS colour, normally a hex). */
   accent: string
-  /** System icon: `globe`, `network` or `signature`. */
-  icon: 'globe' | 'network' | 'signature'
+  /** System icon */
+  icon: 'globe' | 'network' | 'signature' | 'migrate' | 'lock' | 'shield' | 'key'
   /** What the system uses today, shown in the inspection view. */
   before?: string
   /** Skills covered; the first two show on the card. */
@@ -612,10 +614,17 @@ const PROVABLY_CSS = `
   width: 1.72em;
   height: 0.72em;
   margin-right: 0.08em;
-  vertical-align: baseline;
+  vertical-align: top;
   cursor: pointer;
   border-radius: 999px;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Centre the switch on the x-height so it sits like the "o" it replaces, on every browser
+   (an empty button has no dependable baseline, and Safari places it differently) */
+.cv-toggle-wrap {
+  vertical-align: middle;
+  line-height: 0;
 }
 
 .cv-toggle[aria-checked='true'] {
@@ -2072,7 +2081,7 @@ const VerifyToggle = () => {
 
   return (
     <motion.span
-      className='cv-enter relative inline-block'
+      className='cv-enter cv-toggle-wrap relative inline-block'
       initial={{ opacity: 0, transform: 'scale(0.72)' }}
       animate={{ opacity: 1, transform: 'scale(1)' }}
       transition={{
@@ -2469,7 +2478,15 @@ const StatsCard = () => {
 /* ---- certificate-card ---- */
 type CredentialType = ProvablyCredential
 
-const ICONS = { globe: GlobeIcon, network: NetworkIcon, signature: FileSignatureIcon }
+const ICONS = {
+  globe: GlobeIcon,
+  network: NetworkIcon,
+  signature: FileSignatureIcon,
+  migrate: DatabaseZapIcon,
+  lock: LockIcon,
+  shield: ShieldCheckIcon,
+  key: KeyRoundIcon
+}
 
 const SHADOWS = {
   rest: '0 18px 36px -22px rgba(70, 60, 200, 0.32), 0 2px 6px rgba(20, 21, 31, 0.04)',
@@ -2747,13 +2764,18 @@ const CertificateCard = () => {
    * Where a card sits by its place in the stack, in px from the card's em size (so a drag, which works in px, can hand
    * over to it mid-flight): each card further back steps down-left, turns more and shrinks a little
    */
-  const stackPose = (place: number, tilt: number, unit: number) => ({
-    x: -0.75 * unit * place,
-    y: 0.6 * unit * place,
-    rotate: tilt + 4 * place,
-    scale: 1 - 0.035 * place,
-    zIndex: COUNT - place
-  })
+  // Only the first four cards fan out; any deeper ones sit exactly behind the fourth
+  const stackPose = (place: number, tilt: number, unit: number) => {
+    const fan = Math.min(place, 3)
+
+    return {
+      x: -0.75 * unit * fan,
+      y: 0.6 * unit * fan,
+      rotate: tilt + 4 * fan,
+      scale: 1 - 0.035 * fan,
+      zIndex: COUNT - place
+    }
+  }
 
   // States
   const [hovered, setHovered] = useState(false)
