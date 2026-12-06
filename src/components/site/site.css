@@ -1018,5 +1018,23 @@ body { background: #fff; }
 
 /* Scroll smoothness */
 [data-offscreen] *, [data-offscreen] *::before, [data-offscreen] *::after { animation-play-state: paused !important; }
-/* Phones: the top bar's frosted blur is recomputed on every scroll frame, so use a near-solid bar there instead */
-@media (hover: none) { .la-nav.solid { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* Dark top bar, matching the footer. Solid, so nothing behind it has to be blurred while scrolling */
+.la-nav, .la-nav.solid { background: #140c2c; border-bottom-color: rgb(255 255 255 / 0.08); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.la-nav .la-word { color: #fff; }
+.la-nav-mark circle { fill: #fff; }
+.la-nav-links a { color: #c9c2e8; }
+.la-nav-links a:hover { color: #fff; }
+.la-nav :focus-visible { outline-color: #fff; }
+.la-nav-menu { background: transparent; border-color: rgb(255 255 255 / 0.22); color: #fff; }
+.la-nav-sheet { background: #140c2c; border-bottom-color: rgb(255 255 255 / 0.08); }
+.la-nav-sheet a { color: #fff; }
+
+/* Tighter rhythm between sections */
+.la-band, .la-tl2:not(.pinned) { padding: clamp(36px, 4vw, 56px) 0; }
+/* The stack section no longer fills a whole screen height, so there's no empty band under it */
+#stack.n3-hero { min-height: 0; }
+.la-tools-band { padding-top: 8px; }
+.la-safe-scale { margin-top: 36px; }
+.la-check-wrap { margin-top: 28px; padding-top: 28px; }
+.la-check { margin-top: 28px; }
