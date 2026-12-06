@@ -1041,3 +1041,7 @@ body { background: #fff; }
 /* Trim the empty square under the stack picture and the padding after it */
 #stack .n3-enter { margin-bottom: -11%; }
 #stack .n3-frame { padding-bottom: 16px; }
+/* "Too much tech" intro sits straight on the background video: give it a light card so it reads cleanly */
+#why .la-glass { background: rgb(255 255 255 / 0.9); border: 1px solid var(--line); border-radius: 22px;
+  padding: clamp(20px, 3vw, 32px) clamp(20px, 3.4vw, 36px); box-shadow: 0 24px 48px -36px rgb(30 41 82 / 0.35); }
+#why .la-glass .la-lede { color: #3f4152; max-width: 70ch; }
