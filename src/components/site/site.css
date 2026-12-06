@@ -917,10 +917,11 @@
 
 /* The old site's film, fixed behind the whole page as a faint silhouette */
 .la-hero-video { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: grid; place-items: center; overflow: hidden; }
-.la-hero-video video, .la-hero-video img { width: max(100vw, 177.8vh); height: auto; aspect-ratio: 16 / 9; object-fit: cover;
-  -webkit-mask-image: radial-gradient(ellipse 48% 52% at 50% 50%, #000 40%, transparent 100%); mask-image: radial-gradient(ellipse 48% 52% at 50% 50%, #000 40%, transparent 100%);
-  filter: grayscale(1) contrast(1.2); mix-blend-mode: multiply; opacity: .2; }
-@media (max-width: 640px) { .la-hero-video video, .la-hero-video img { width: 260vw; opacity: .16; } }
+/* The grey tone, contrast, soft edge and 20% strength are baked into the -v2 files themselves,
+   so the browser paints a plain video instead of re-filtering and re-blending it on every scroll frame */
+.la-hero-video { background: #fff; transform: translateZ(0); }
+.la-hero-video video, .la-hero-video img { width: max(100vw, 177.8vh); height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 640px) { .la-hero-video video, .la-hero-video img { width: 260vw; opacity: .8; } }
 
 /* Let the backdrop show through: page surfaces become see-through tints */
 body { background: #fff; }
@@ -1014,3 +1015,8 @@ body { background: #fff; }
 .la-cs-list li.act { background: #f4f2ff; }
 .la-cs-list li.sel { color: #3c3489; font-weight: 600; }
 .la-bf-eyebrow { margin: 4px 0 -8px !important; font-size: 14px; font-weight: 600; color: var(--v3); }
+
+/* Scroll smoothness */
+[data-offscreen] *, [data-offscreen] *::before, [data-offscreen] *::after { animation-play-state: paused !important; }
+/* Phones: the top bar's frosted blur is recomputed on every scroll frame, so use a near-solid bar there instead */
+@media (hover: none) { .la-nav.solid { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }

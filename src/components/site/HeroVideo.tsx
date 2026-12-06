@@ -13,9 +13,9 @@ export default function HeroVideo() {
     <div className='la-hero-video' aria-hidden>
       {reduce ? (
         // eslint-disable-next-line @next/next/no-img-element -- a plain decorative still, no layout or optimisation needed
-        <img src='media/lac-silhouette.jpg' alt='' />
+        <img src='media/lac-silhouette-v2.jpg' alt='' />
       ) : (
-        <video src='media/lac-silhouette.mp4' poster='media/lac-silhouette.jpg' autoPlay muted loop playsInline preload='metadata' />
+        <video src='media/lac-silhouette-v2.mp4' poster='media/lac-silhouette-v2.jpg' autoPlay muted loop playsInline preload='metadata' />
       )}
     </div>
   )

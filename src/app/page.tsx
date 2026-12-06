@@ -6,6 +6,7 @@ import StackTools from '@/components/site/StackTools'
 import Safe from '@/components/site/Safe'
 import { Book, WhyNow } from '@/components/site/Sections'
 import Footer from '@/components/site/Footer'
+import OffscreenPause from '@/components/site/OffscreenPause'
 
 /**
  * The page, in six parts:
@@ -26,6 +27,7 @@ export default function Home() {
         <Book />
       </main>
       <Footer />
+      <OffscreenPause />
     </>
   )
 }
