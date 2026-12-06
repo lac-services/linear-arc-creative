@@ -6,65 +6,9 @@ import './site.css'
 import { SealStamp } from './Seals'
 import type { Seal } from './Seals'
 import { SEAL_VIOLET } from '@/components/ui/provably'
-import { GapCharts } from './AIGapViz'
 import { BOOKING_URL } from './booking'
 import { BookingLauncher } from './BookingFlow'
 import { ChoiceSelect } from './ChoiceSelect'
-
-/* ---------------------------------------------------------------------------------------------------------------
- * 2. Why now: the AI gap in three sourced charts, and the jargon translated
- * ------------------------------------------------------------------------------------------------------------- */
-
-const GAP = [
-  {
-    who: 'Small businesses',
-    gap: true,
-    rows: [
-      { label: 'Use AI in some way', value: 66, src: 'Thryv, 2026' },
-      { label: 'Have it built into how they work', value: 14, src: 'Goldman Sachs 10,000 Small Businesses, 2026' }
-    ]
-  },
-  {
-    who: 'Creators',
-    rows: [
-      { label: 'Use AI tools', value: 94, src: 'Epidemic Sound, 2026' },
-      { label: 'Feel pressure to keep up', value: 89, src: 'Epidemic Sound, 2026' }
-    ]
-  },
-  {
-    who: 'American adults',
-    rows: [
-      { label: 'Use AI chatbots', value: 50, approx: true, src: 'Pew Research Center, Feb 2026' },
-      { label: 'More worried than excited', value: 52, src: 'Pew Research Center, Jun 2026' }
-    ]
-  }
-]
-
-export function WhyNow() {
-  return (
-    <section className='la la-band' id='why'>
-      <div className='la-wrap'>
-        <div className='la-glass'>
-          <h2>Too much tech, thrown at you all at once.</h2>
-          <p className='la-lede'>
-            New AI tools land every week. Most people are trying them; very few are getting real results. You’re not behind,
-            and you don’t need to learn it all. You need the right few things, set up properly.
-          </p>
-        </div>
-        <GapCharts groups={GAP}>
-          <div className='la-gap-group la-callout'>
-            <h3>Smaller firms</h3>
-            <p>
-              <b>Falling behind.</b> From December 2025 to May 2026, AI use grew at U.S. firms with 20 or more staff and
-              stayed flat at smaller ones.
-            </p>
-            <small>Source: U.S. Census Bureau, Business Trends and Outlook Survey (May 2026).</small>
-          </div>
-        </GapCharts>
-      </div>
-    </section>
-  )
-}
 
 /* ---------------------------------------------------------------------------------------------------------------
  * 8. Book: the one call to action, a short FAQ, and the form that gets sealed when it is sent
