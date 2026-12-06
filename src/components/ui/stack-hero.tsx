@@ -2327,12 +2327,12 @@ const HeroCopy = () => {
 
       </div>
 
-      <dl {...rise(0.58)} className='n3-rise mt-12 grid grid-cols-3 sm:flex sm:items-stretch lg:mt-20'>
+      <ul {...rise(0.58)} className='n3-rise mt-12 grid grid-cols-3 sm:flex sm:items-stretch lg:mt-20' role='list'>
         {METRICS.map(({ value, label, icon }, i) => {
           const Icon = ICONS[icon]
 
           return (
-            <div
+            <li
               key={label}
               className={cn(
                 'flex flex-col items-start gap-2 pr-3 sm:flex-row sm:items-center sm:gap-3 sm:pr-8',
@@ -2342,13 +2342,13 @@ const HeroCopy = () => {
               {/* 32px, centred on the two 20px lines beside it. */}
               <Icon className='text-(color:--color-n3-ink) size-8 shrink-0' strokeWidth={1.25} aria-hidden />
               <div>
-                <dd className='text-(color:--color-n3-ink) text-[14px] leading-5 font-medium sm:whitespace-nowrap'>{value}</dd>
-                <dt className='text-(color:--color-n3-grey) text-[13px] leading-5 sm:whitespace-nowrap'>{label}</dt>
+                <p className='text-(color:--color-n3-ink) text-[14px] leading-5 font-medium sm:whitespace-nowrap'>{value}</p>
+                <p className='text-(color:--color-n3-grey) text-[13px] leading-5 sm:whitespace-nowrap'>{label}</p>
               </div>
-            </div>
+            </li>
           )
         })}
-      </dl>
+      </ul>
     </div>
   )
 }

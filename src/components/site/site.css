@@ -1045,3 +1045,12 @@ body { background: #fff; }
 #why .la-glass { background: rgb(255 255 255 / 0.9); border: 1px solid var(--line); border-radius: 22px;
   padding: clamp(20px, 3vw, 32px) clamp(20px, 3.4vw, 36px); box-shadow: 0 24px 48px -36px rgb(30 41 82 / 0.35); }
 #why .la-glass .la-lede { color: #3f4152; max-width: 70ch; }
+
+/* QA pass */
+/* Spam trap field: off screen for people, still in the form for bots */
+.la-hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+/* Bigger hit areas for the top bar and footer links, without changing how they look */
+.la-nav-links a, .la-foot nav a, .la-foot-brand, .la-notes summary { display: inline-flex; align-items: center; min-height: 32px; }
+.la-nav-links a { padding: 0 2px; }
+/* Narrow phones: the exposure chart's year labels collide, so show every other one */
+@media (max-width: 480px) { .la-track > .la-track-tick:nth-of-type(even) { display: none; } }

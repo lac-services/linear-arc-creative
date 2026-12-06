@@ -340,7 +340,7 @@ function BookingFlow({ open, onClose, sched }: { open: boolean; onClose: () => v
                 )}
               </div>
               <div className='bk-screen'>
-                {open && <iframe src={bookingEmbedUrl(BOOKING_URL)} title='Pick a time for your roadmap review' />}
+                {open && <iframe src={bookingEmbedUrl(BOOKING_URL)} title='Pick a time for your roadmap review' referrerPolicy='strict-origin-when-cross-origin' />}
               </div>
               <a href={BOOKING_URL} target='_blank' rel='noopener noreferrer' className='bk-open'>
                 Calendar not showing? Open it in a new tab <ExternalLinkIcon aria-hidden />

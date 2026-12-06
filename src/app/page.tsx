@@ -19,8 +19,8 @@ export default function Home() {
     <>
       <HeroVideo />
       <SiteNav />
-      <Hero />
       <main>
+        <Hero />
         <StackHero />
         <div className='v2'>
           <V2Video />

@@ -225,3 +225,11 @@
   .v2-pulse { display: none; }
   .v2-bar i { transition: none; }
 }
+
+/* Narrow phones: model cards stack their parts instead of squeezing them into one row */
+@media (max-width: 420px) {
+  .v2-models li { grid-template-columns: 40px minmax(0, 1fr); grid-template-areas: "ico name" "ico good" "ico state"; }
+  .v2-model-ico { width: 40px; height: 40px; }
+  .v2-model-name small { display: block; margin-left: 0; }
+  .v2-model-state { justify-self: start; }
+}

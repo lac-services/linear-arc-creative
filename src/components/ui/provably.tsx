@@ -1228,18 +1228,21 @@ const textWidth = (text: string, size: number) => text.length * 0.66 * size
 const RingText = ({ href, text, length }: { href: string; text: string; length: number }) => {
   const fits = textWidth(text, 10.5) <= length
 
+  // The trailing space is never drawn; it keeps the two ring lines apart when the seal's text is read as one string
   return (
-    <text fontSize='10.5' fontWeight='700'>
-      {fits ? (
-        <textPath href={href} startOffset='50%' textAnchor='middle'>
-          {text}
-        </textPath>
-      ) : (
-        <textPath href={href} startOffset='1.5%' textLength={length} lengthAdjust='spacingAndGlyphs'>
-          {text}
-        </textPath>
-      )}
-    </text>
+    <>
+      <text fontSize='10.5' fontWeight='700'>
+        {fits ? (
+          <textPath href={href} startOffset='50%' textAnchor='middle'>
+            {text}
+          </textPath>
+        ) : (
+          <textPath href={href} startOffset='1.5%' textLength={length} lengthAdjust='spacingAndGlyphs'>
+            {text}
+          </textPath>
+        )}
+      </text>{' '}
+    </>
   )
 }
 
@@ -2657,8 +2660,6 @@ const StackCard = ({
   onKey,
   onLanded
 }: StackCardProps) => {
-  const { CERTIFICATE } = useConfig()
-
   // Hooks
   const x = useMotionValue(0)
   const lean = useTransform(x, [-240, 0, 240], [-10, 0, 10])
@@ -2673,7 +2674,7 @@ const StackCard = ({
       aria-hidden={!isTop}
       aria-haspopup='dialog'
       aria-keyshortcuts='ArrowLeft ArrowRight'
-      aria-label={`${credential.title}, ${CERTIFICATE.sampleLabel.toLowerCase()}: ${CERTIFICATE.hover.toLowerCase()}. Drag or use the arrow keys for other certificates`}
+      aria-describedby={isTop ? 'cv-cert-hint' : undefined}
       onClick={onOpen}
       onKeyDown={onKey}
       onHoverStart={() => isTop && onHover(true)}
@@ -2902,6 +2903,7 @@ const CertificateCard = () => {
       animate={{ opacity: 1, transform: 'translateX(0px)' }}
       transition={{ duration: 0.6, delay: ENTRANCE.sideCards + 0.08, ease: [0.22, 1, 0.36, 1] }}
     >
+      <span id='cv-cert-hint' hidden>{`${CERTIFICATE.sampleLabel}. Drag or use the arrow keys for other certificates`}</span>
       <div ref={wrapRef} className='cv-cert-wrap relative h-[8.9em] w-[15em]'>
         {CREDENTIALS.map((credential, index) => {
           const place = (index - credentialIndex + COUNT) % COUNT
@@ -3346,7 +3348,7 @@ const StatusBadge = () => {
             ref={frontRef}
             type='button'
             inert={flipped}
-            aria-label={`Inspect seal: ${status.toLowerCase()}`}
+            aria-label={`${status} ${STATUS_BADGE.tail}: inspect seal`}
             aria-expanded={flipped}
             onClick={handleFlip}
             onPointerEnter={event => event.pointerType === 'mouse' && setHovered(true)}

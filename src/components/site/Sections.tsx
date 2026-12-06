@@ -181,6 +181,13 @@ export function Book() {
 
     const data = new FormData(form)
     const get = (k: string) => String(data.get(k) ?? '')
+
+    // Spam trap: people never see or fill the "website" field, bots usually do. Show the thank-you and send nothing.
+    if (get('website')) {
+      setState('sent')
+
+      return
+    }
     const clean = (v: string) => v.replace(/[\r\n]+/g, ' ').trim()
     const params = new URLSearchParams()
 
@@ -253,17 +260,21 @@ export function Book() {
           </div>
         ) : (
           <form className='la-form' noValidate onSubmit={handleSubmit} onInput={handleInput} onChange={handleInput}>
+            <div className='la-hp' aria-hidden='true'>
+              <label htmlFor='website'>Website</label>
+              <input id='website' name='website' tabIndex={-1} autoComplete='off' />
+            </div>
             <div className='la-f'>
               <label htmlFor='name'>Name</label>
-              <input id='name' name='name' autoComplete='name' required />
+              <input id='name' name='name' autoComplete='name' maxLength={120} required />
             </div>
             <div className='la-f'>
               <label htmlFor='email'>Email</label>
-              <input id='email' name='email' type='email' autoComplete='email' required />
+              <input id='email' name='email' type='email' autoComplete='email' maxLength={200} required />
             </div>
             <div className='la-f'>
               <label htmlFor='company'>Company (optional)</label>
-              <input id='company' name='company' autoComplete='organization' />
+              <input id='company' name='company' autoComplete='organization' maxLength={160} />
             </div>
             <div className='la-f w'>
               <label htmlFor='type' id='type-label'>Area of inquiry</label>
@@ -271,7 +282,7 @@ export function Book() {
             </div>
             <div className='la-f w'>
               <label htmlFor='msg'>Tell us about it</label>
-              <textarea id='msg' name='msg' required />
+              <textarea id='msg' name='msg' maxLength={4000} required />
             </div>
             <div className='la-form-foot'>
               <button className='la-btn' type='submit' disabled={state === 'sending'}>
