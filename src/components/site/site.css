@@ -1038,3 +1038,6 @@ body { background: #fff; }
 .la-safe-scale { margin-top: 36px; }
 .la-check-wrap { margin-top: 28px; padding-top: 28px; }
 .la-check { margin-top: 28px; }
+/* Trim the empty square under the stack picture and the padding after it */
+#stack .n3-enter { margin-bottom: -11%; }
+#stack .n3-frame { padding-bottom: 16px; }
