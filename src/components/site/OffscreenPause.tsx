@@ -8,7 +8,7 @@ import { useEffect } from 'react'
  */
 export default function OffscreenPause() {
   useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>('.cv-hero, #stack, main > section, footer')
+    const sections = document.querySelectorAll<HTMLElement>('.cv-hero, #stack, main > section, main > .v2 > section, footer')
 
     if (!('IntersectionObserver' in window) || !sections.length) return
 

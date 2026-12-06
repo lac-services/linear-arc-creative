@@ -2,15 +2,16 @@ import SiteNav from '@/components/site/SiteNav'
 import Hero from '@/components/site/Hero'
 import HeroVideo from '@/components/site/HeroVideo'
 import StackHero from '@/components/ui/stack-hero'
-import StackTools from '@/components/site/StackTools'
-import Safe from '@/components/site/Safe'
-import { Book, WhyNow } from '@/components/site/Sections'
+import { Book } from '@/components/site/Sections'
 import Footer from '@/components/site/Footer'
 import OffscreenPause from '@/components/site/OffscreenPause'
+import Router from '@/components/v2/Router'
+import Gap from '@/components/v2/Gap'
+import Clock from '@/components/v2/Clock'
+import '@/components/v2/v2.css'
 
 /**
- * The page, in six parts:
- * 1 Hero  2 Your stack  3 Why now  4 Proof (waiting on real material)  5 Security  6 Book
+ * The page: hero, your stack, then the signal layer (router, gap readout, encryption clock), booking, footer
  */
 export default function Home() {
   return (
@@ -20,11 +21,13 @@ export default function Home() {
       <Hero />
       <main>
         <StackHero />
-        <StackTools />
-        <WhyNow />
-        {/* 4. Proof: add a real case story, the founder and credentials here once they are ready */}
-        <Safe />
-        <Book />
+        <div className='v2'>
+          <Router />
+          <Gap />
+          {/* Proof: add a real case story, the founder and credentials here once they are ready */}
+          <Clock />
+          <Book />
+        </div>
       </main>
       <Footer />
       <OffscreenPause />

@@ -223,6 +223,9 @@ const BIG = ['Claude', 'Gemini', 'OpenAI', 'Google Workspace', 'Stripe', 'Shopif
 const WIDE = ['Gmail', 'Notion', 'HubSpot', 'Zoom', 'YouTube', 'Mailchimp', 'Calendly', 'Slack', 'Google Drive', 'Webflow', 'TikTok', 'Zapier']
 const size = (n: string) => (BIG.includes(n) ? 'big' : WIDE.includes(n) ? 'wide' : 'small')
 
+export { TOOLS }
+export type { Tool }
+
 export default function Integrations({ compact = false }: { compact?: boolean }) {
   const [group, setGroup] = useState<'All' | Group>('All')
   const [sel, setSel] = useState<string[]>([])
