@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --bg: #ffffff;
+  --bg2: #f7f5ff;
+  --panel: #ffffff;
+  --ink: #14151f;
+  --muted: #545869;
+  --faint: #676a78;
+  --line: #ebe7f7;
+  --v1: #B9A3FF;
+  --v2: #7C3AED;
+  --v3: #6D28D9;
+  --v4: #5B21B6;
+  --lav: #EDE7FF;
+
+  /* Pastels: each has a soft fill, a pale section tint and a readable ink */
+  --mint: #D5F3E4;   --mint-bg: #F1FBF6;   --mint-ink: #0F6B4A;
+  --peach: #FFE2CF;  --peach-bg: #FFF6EF;  --peach-ink: #9A4A16;
+  --butter: #FFF0B8; --butter-bg: #FFFBEA; --butter-ink: #7A5A00;
+  --sky: #D6E8FF;    --sky-bg: #F1F7FF;    --sky-ink: #1F4F99;
+  --rose: #FFDCE7;   --rose-bg: #FFF4F7;   --rose-ink: #A3264F;
+  --lilac: #E9E2FF;  --lilac-ink: #5B21B6;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 68px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection { background: var(--lav); color: var(--v4); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
