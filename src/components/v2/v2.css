@@ -21,7 +21,14 @@
   -webkit-mask-image: linear-gradient(180deg, #000, transparent 30%, transparent 70%, #000);
   mask-image: linear-gradient(180deg, #000, transparent 30%, transparent 70%, #000);
 }
-.v2 > section { position: relative; }
+.v2 > section { position: relative; z-index: 1; }
+.v2::before { z-index: 1; }
+/* The dark silhouette film: fixed to the screen, but clipped to the dark area under the fade */
+.v2-bgclip { position: absolute; inset: 110px 0 0; z-index: 0; clip-path: inset(0); pointer-events: none; }
+.v2-bgclip::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 160px; background: linear-gradient(var(--void), rgb(11 8 32 / 0)); }
+.v2-video { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; background: var(--void); }
+.v2-video video, .v2-video img { width: max(100vw, 177.8vh); height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 640px) { .v2-video video, .v2-video img { width: 260vw; } }
 :where(.v2) :where(h2, h3, p, ol, ul) { margin: 0; }
 .v2 :focus-visible { outline: 2px solid var(--vio); outline-offset: 3px; border-radius: 6px; }
 

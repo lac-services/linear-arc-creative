@@ -8,6 +8,7 @@ import OffscreenPause from '@/components/site/OffscreenPause'
 import Router from '@/components/v2/Router'
 import Gap from '@/components/v2/Gap'
 import Clock from '@/components/v2/Clock'
+import V2Video from '@/components/v2/V2Video'
 import '@/components/v2/v2.css'
 
 /**
@@ -22,6 +23,7 @@ export default function Home() {
       <main>
         <StackHero />
         <div className='v2'>
+          <V2Video />
           <Router />
           <Gap />
           {/* Proof: add a real case story, the founder and credentials here once they are ready */}
