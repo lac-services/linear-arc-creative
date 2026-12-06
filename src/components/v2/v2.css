@@ -190,8 +190,7 @@
 .v2 .la-book-tabs { background: rgb(255 255 255 / 0.06); border-color: var(--rule); }
 .v2 .la-book-tabs button { color: var(--mist); }
 .v2 .la-book-tabs button.on { background: #fff; color: var(--deep); }
-.v2 .la-bf-launch { border-color: transparent; box-shadow: 0 40px 90px -40px rgb(124 58 237 / 0.65); }
-.v2 .la-form, .v2 .la-ok, .v2 .la-bf-launch { color: var(--ink); }
+.v2 .la-form, .v2 .la-ok { color: var(--ink); }
 .v2 .la-form { border-color: transparent; }
 .v2 + .la-foot, main:has(.v2) + .la-foot { border-top: 1px solid var(--rule, rgb(167 139 250 / 0.16)); }
 

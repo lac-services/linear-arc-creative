@@ -1,56 +1,204 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-
-const ADVANCE_MS = 260
+import type { CSSProperties } from 'react'
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  BellIcon,
+  BoxesIcon,
+  CheckIcon,
+  ClapperboardIcon,
+  CompassIcon,
+  CopyIcon,
+  CpuIcon,
+  ExternalLinkIcon,
+  MailIcon,
+  ShieldCheckIcon,
+  TelescopeIcon,
+  VideoIcon,
+  XIcon
+} from 'lucide-react'
 import { BOOKING_URL, bookingEmbedUrl } from './booking'
+import '../v2/booking.css'
+
+/* ---------------------------------------------------------------------------------------------------------------
+ * The booking console: a week chart of when calls happen (in Pacific time and the visitor's own), then a three-step
+ * pop-up whose last step is Google's own calendar inside a console frame. Google's screen itself can't be restyled.
+ * ------------------------------------------------------------------------------------------------------------- */
+
+const ADVANCE_MS = 420
+const TZ = 'America/Los_Angeles'
 
 const NEEDS = [
-  'Applied intelligence for enterprise operations',
-  'Creator systems and audience infrastructure',
-  'Personal digital strategy and literacy',
-  'Information security and post-quantum readiness',
-  'Bespoke systems engineering',
-  'An inquiry beyond these domains'
+  { name: 'Applied intelligence for enterprise operations', sub: 'AI inside the way your business runs', Icon: CpuIcon },
+  { name: 'Creator systems and audience infrastructure', sub: 'The tools behind your content and community', Icon: ClapperboardIcon },
+  { name: 'Personal digital strategy and literacy', sub: 'Your own accounts, devices and AI, sorted', Icon: CompassIcon },
+  { name: 'Information security and post-quantum readiness', sub: 'Protect what matters, now and after quantum', Icon: ShieldCheckIcon },
+  { name: 'Bespoke systems engineering', sub: 'Something built to fit how you work', Icon: BoxesIcon },
+  { name: 'An inquiry beyond these domains', sub: 'Tell us what’s on your mind', Icon: TelescopeIcon }
 ]
 
+// Weekly call windows in Pacific time: day (1 = Monday), start and end as minutes after midnight
 const WINDOWS = [
-  { day: 'Mon', time: '11:45 – 12:30' },
-  { day: 'Tue', time: '12:30 – 1:00' },
-  { day: 'Wed', time: '12:00 – 1:00' },
-  { day: 'Thu', time: '11:45 – 12:30' }
+  { day: 1, label: 'Mon', from: 11 * 60 + 45, to: 12 * 60 + 30 },
+  { day: 2, label: 'Tue', from: 12 * 60 + 30, to: 13 * 60 },
+  { day: 3, label: 'Wed', from: 12 * 60, to: 13 * 60 },
+  { day: 4, label: 'Thu', from: 11 * 60 + 45, to: 12 * 60 + 30 }
+]
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+const AXIS_FROM = 11 * 60 + 30
+const AXIS_TO = 13 * 60 + 15
+
+const STEPS = [
+  { t: 'Area of inquiry', s: 'What it’s about' },
+  { t: 'What to expect', s: 'How the call runs' },
+  { t: 'Pick a time', s: 'Google Calendar' }
 ]
 
-const STEPS = ['Area of inquiry', 'What to expect', 'Pick a time']
+const AGENDA = [
+  { m: '0–10 min', t: 'Where you are', d: 'The tools, accounts and data you rely on today.' },
+  { m: '10–20 min', t: 'What’s worth doing first', d: 'Where AI would actually save you time, and what needs securing.' },
+  { m: '20–30 min', t: 'What it would take', d: 'A short, plain-English plan for what to switch on and secure.' }
+]
 
-export function BookingLauncher() {
-  const [open, setOpen] = useState(false)
+const hm = (mins: number) => {
+  const h = Math.floor(mins / 60)
+  const m = mins % 60
+
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')}`
+}
+
+// Pacific wall-clock time on a given LA date → the real instant, so it can be shown in the visitor's own zone
+function laInstant(y: number, mo: number, d: number, mins: number) {
+  const guess = Date.UTC(y, mo, d, Math.floor(mins / 60), mins % 60)
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' })
+    .formatToParts(new Date(guess))
+    .reduce<Record<string, number>>((a, p) => (p.type !== 'literal' ? { ...a, [p.type]: +p.value } : a), {})
+  const asLa = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute)
+
+  return new Date(guess + (guess - asLa))
+}
+
+type Next = { label: string; local: string; day: number } | null
+
+// The next weekly window that hasn't ended yet, plus each window in the visitor's own time
+function useSchedule() {
+  const [state, setState] = useState<{ next: Next; local: Record<number, string>; zone: string; sameZone: boolean } | null>(null)
+
+  useEffect(() => {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+    const sameZone = zone === TZ
+    const fmt = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' })
+    const dayFmt = new Intl.DateTimeFormat(undefined, { weekday: 'short' })
+    const now = new Date()
+    const la = new Intl.DateTimeFormat('en-US', { timeZone: TZ, year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short' })
+      .formatToParts(now)
+      .reduce<Record<string, string>>((a, p) => ({ ...a, [p.type]: p.value }), {})
+    const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(la.weekday)
+    const base = Date.UTC(+la.year, +la.month - 1, +la.day)
+    const local: Record<number, string> = {}
+    let next: Next = null
+
+    for (let add = 0; add < 8; add++) {
+      const day = (wd + add) % 7
+      const w = WINDOWS.find(x => x.day === day)
+
+      if (!w) continue
+      const dt = new Date(base + add * 864e5)
+      const start = laInstant(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate(), w.from)
+      const end = laInstant(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate(), w.to)
+
+      if (!local[w.day]) local[w.day] = `${dayFmt.format(start)} ${fmt.format(start)}–${fmt.format(end)}`
+      if (!next && end.getTime() > now.getTime()) {
+        next = {
+          label: `${add === 0 ? 'Today' : add === 1 ? 'Tomorrow' : w.label} ${hm(w.from)}–${hm(w.to)} PT`,
+          local: `${dayFmt.format(start)} ${fmt.format(start)} your time`,
+          day: w.day
+        }
+      }
+    }
+
+    // Reading the visitor's clock and time zone can only happen in the browser, after the page has loaded
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setState({ next, local, zone, sameZone })
+  }, [])
+
+  return state
+}
+
+function WeekChart({ nextDay }: { nextDay?: number }) {
+  const pos = (m: number) => ((m - AXIS_FROM) / (AXIS_TO - AXIS_FROM)) * 100
 
   return (
-    <div className='la-bf-launch'>
-      <p className='la-bf-kicker'>30 min · Google Meet</p>
-      <h3>Book in three quick steps</h3>
-      <p>Tell us what you need, see how the call works, then pick a time that suits you.</p>
-      <ul className='la-bf-chips' aria-label='Weekly call times, Pacific time'>
-        {WINDOWS.map(w => (
-          <li key={w.day}>
-            <b>{w.day}</b> {w.time}
-          </li>
+    <div className='bk-week' role='img' aria-label='Call times each week, Pacific time: Monday 11:45 to 12:30, Tuesday 12:30 to 1:00, Wednesday 12:00 to 1:00, Thursday 11:45 to 12:30'>
+      <div className='bk-week-axis' aria-hidden>
+        {[12 * 60, 12 * 60 + 30, 13 * 60].map(m => (
+          <span key={m} style={{ left: `${pos(m)}%` }}>
+            {hm(m)}
+          </span>
         ))}
-      </ul>
-      <button type='button' className='la-btn' onClick={() => setOpen(true)}>
-        Start booking
-      </button>
-      <BookingFlow open={open} onClose={() => setOpen(false)} />
+      </div>
+      {DAYS.map((d, i) => {
+        const w = WINDOWS.find(x => x.day === i + 1)
+
+        return (
+          <div key={d} className={`bk-week-row ${w ? '' : 'off'}`}>
+            <b>{d}</b>
+            <div className='bk-week-lane'>
+              {w ? (
+                <i className={nextDay === w.day ? 'next' : ''} style={{ left: `${pos(w.from)}%`, width: `${pos(w.to) - pos(w.from)}%` } as CSSProperties} />
+              ) : (
+                <small>No calls</small>
+              )}
+            </div>
+          </div>
+        )
+      })}
     </div>
   )
 }
 
-function BookingFlow({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function BookingLauncher() {
+  const [open, setOpen] = useState(false)
+  const sched = useSchedule()
+  const nextDay = sched?.next?.day
+
+  return (
+    <div className='bk-launch'>
+      <div className='bk-launch-top'>
+        <div>
+          <p className='bk-kicker'>
+            <VideoIcon aria-hidden /> 30 minutes on Google Meet
+          </p>
+          <h3>Book in three quick steps</h3>
+        </div>
+        {sched?.next && (
+          <p className='bk-next'>
+            <span className='bk-live' aria-hidden />
+            <span>
+              Next call window
+              <b>{sched.next.label}</b>
+              {!sched.sameZone && <small>{sched.next.local}</small>}
+            </span>
+          </p>
+        )}
+      </div>
+      <WeekChart nextDay={nextDay} />
+      <p className='bk-note'>Pacific time. Exact open times show when you pick a time.</p>
+      <button type='button' className='bk-go' onClick={() => setOpen(true)}>
+        Start booking <ArrowRightIcon aria-hidden />
+      </button>
+      <BookingFlow open={open} onClose={() => setOpen(false)} sched={sched} />
+    </div>
+  )
+}
+
+function BookingFlow({ open, onClose, sched }: { open: boolean; onClose: () => void; sched: ReturnType<typeof useSchedule> }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [step, setStep] = useState(0)
   const [need, setNeed] = useState('')
-  const [tried, setTried] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     const d = ref.current
@@ -63,126 +211,164 @@ function BookingFlow({ open, onClose }: { open: boolean; onClose: () => void }) 
   const close = () => {
     onClose()
     setStep(0)
-    setTried(false)
+    setCopied(false)
   }
 
-  const next = () => {
-    if (step === 0 && !need) {
-      setTried(true)
+  const pick = (n: string) => {
+    setNeed(n)
+    window.setTimeout(() => setStep(1), ADVANCE_MS)
+  }
 
-      return
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(need)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2200)
+    } catch {
+      setCopied(false)
     }
-
-    if (step === STEPS.length - 1) close()
-    else setStep(step + 1)
   }
+
+  const chosen = NEEDS.find(n => n.name === need)
 
   return (
     <dialog
       ref={ref}
-      className='la-bf'
+      className='bk-dlg'
       aria-label='Review your roadmap'
       onClose={close}
       onClick={e => {
         if (e.target === e.currentTarget) close()
       }}
     >
-      <div className='la-bf-card'>
-        <div className='la-bf-top'>
-          <ol className='la-bf-dots' aria-label='Steps'>
+      <div className='bk-console' style={{ '--p': step / (STEPS.length - 1) } as CSSProperties}>
+        <aside className='bk-rail'>
+          <p className='bk-rail-brand'>Review your roadmap</p>
+          <ol className='bk-steps'>
             {STEPS.map((s, i) => (
-              <li key={s}>
-                <button
-                  type='button'
-                  className={i === step ? 'on' : i < step ? 'done' : ''}
-                  aria-current={i === step ? 'step' : undefined}
-                  aria-label={`Step ${i + 1}: ${s}`}
-                  onClick={() => (i <= step || need ? setStep(i) : setTried(true))}
-                >
-                  {i + 1}
+              <li key={s.t} className={i === step ? 'on' : i < step ? 'done' : ''}>
+                <button type='button' aria-current={i === step ? 'step' : undefined} onClick={() => (i <= step || need ? setStep(i) : undefined)} disabled={i > step && !need}>
+                  <span className='bk-node'>{i < step ? <CheckIcon aria-hidden /> : i + 1}</span>
+                  <span>
+                    <b>{s.t}</b>
+                    <small>{s.s}</small>
+                  </span>
                 </button>
               </li>
             ))}
           </ol>
-          <button type='button' className='la-bf-x' aria-label='Close' onClick={close}>
-            <svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'>
-              <path d='M6 6l12 12M18 6L6 18' stroke='currentColor' strokeWidth='2' strokeLinecap='round' />
-            </svg>
+          <div className='bk-rail-foot'>
+            {chosen ? (
+              <p className='bk-chosen'>
+                <chosen.Icon aria-hidden />
+                {chosen.name}
+              </p>
+            ) : (
+              <p className='bk-chosen empty'>Nothing chosen yet</p>
+            )}
+            <p className='bk-meta'>30 min · Google Meet · Pacific time</p>
+          </div>
+        </aside>
+
+        <div className='bk-main'>
+          <button type='button' className='bk-x' aria-label='Close' onClick={close}>
+            <XIcon aria-hidden />
           </button>
-        </div>
-
-        <p className='la-bf-eyebrow'>Review your roadmap</p>
-        <h3 id='la-bf-title'>{STEPS[step]}</h3>
-
-        {step === 0 && (
-          <div className='la-bf-body'>
-            <p>Choose the area closest to your inquiry. You can add detail when you book.</p>
-            <div className='la-bf-opts' role='radiogroup' aria-label='Area of inquiry'>
-              {NEEDS.map(n => (
-                <button
-                  key={n}
-                  type='button'
-                  role='radio'
-                  aria-checked={need === n}
-                  className={need === n ? 'on' : ''}
-                  onClick={() => {
-                    setNeed(n)
-                    setTried(false)
-                    window.setTimeout(() => setStep(1), ADVANCE_MS)
-                  }}
-                >
-                  {n}
-                </button>
-              ))}
-            </div>
-            {tried && !need && <p className='la-bf-err'>Choose one to continue.</p>}
+          <div className='bk-progress' aria-hidden>
+            <i />
           </div>
-        )}
 
-        {step === 1 && (
-          <div className='la-bf-body'>
-            <p>
-              A 30-minute video call on Google Meet. We look at where you are, what’s worth doing first, and what it
-              would take. No prep needed.
-            </p>
-            <ul className='la-bf-list'>
-              <li>The Meet link arrives by email as soon as you book.</li>
-              <li>You’ll get a reminder the day before.</li>
-              <li>Calls run on these days, Pacific time:</li>
-            </ul>
-            <ul className='la-bf-chips'>
-              {WINDOWS.map(w => (
-                <li key={w.day}>
-                  <b>{w.day}</b> {w.time}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {step === 2 && (
-          <div className='la-bf-body'>
-            <p>
-              Choose a time below. In “What do you need help with?”, mention <b>{need || 'what you need'}</b>.
-            </p>
-            <div className='la-bf-cal'>
-              {open && <iframe src={bookingEmbedUrl(BOOKING_URL)} title='Pick a time for your roadmap review' />}
-            </div>
-            <a href={BOOKING_URL} target='_blank' rel='noopener noreferrer' className='la-bf-open'>
-              Calendar not showing? Open it in a new tab
-            </a>
-          </div>
-        )}
-
-        <div className='la-bf-foot'>
-          <button type='button' className='la-bf-back' onClick={() => (step ? setStep(step - 1) : close())}>
-            {step ? 'Back' : 'Cancel'}
-          </button>
-          {step > 0 && (
-            <button type='button' className='la-bf-next' onClick={next}>
-              {step === STEPS.length - 1 ? 'Done' : 'Next'}
-            </button>
+          {step === 0 && (
+            <section className='bk-pane' key='s0'>
+              <h3>What’s it about?</h3>
+              <p>Choose the area closest to your inquiry. You can add detail when you book.</p>
+              <div className='bk-areas' role='radiogroup' aria-label='Area of inquiry'>
+                {NEEDS.map(({ name, sub, Icon }) => (
+                  <button key={name} type='button' role='radio' aria-checked={need === name} className={need === name ? 'on' : ''} onClick={() => pick(name)}>
+                    <span className='bk-area-ico'>
+                      <Icon aria-hidden />
+                    </span>
+                    <span>
+                      <b>{name}</b>
+                      <small>{sub}</small>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
           )}
+
+          {step === 1 && (
+            <section className='bk-pane' key='s1'>
+              <h3>Thirty minutes, three parts.</h3>
+              <p>A video call on Google Meet. No prep needed.</p>
+              <ol className='bk-agenda'>
+                {AGENDA.map(a => (
+                  <li key={a.t}>
+                    <span>{a.m}</span>
+                    <b>{a.t}</b>
+                    <small>{a.d}</small>
+                  </li>
+                ))}
+              </ol>
+              <ul className='bk-facts'>
+                <li>
+                  <MailIcon aria-hidden /> The Meet link arrives by email as soon as you book
+                </li>
+                <li>
+                  <BellIcon aria-hidden /> A reminder the day before
+                </li>
+              </ul>
+              <WeekChart />
+              {sched && !sched.sameZone && (
+                <p className='bk-note'>
+                  In your time ({sched.zone.replace(/_/g, ' ')}): {WINDOWS.map(w => sched.local[w.day]).filter(Boolean).join(' · ')}
+                </p>
+              )}
+            </section>
+          )}
+
+          {step === 2 && (
+            <section className='bk-pane bk-pane-cal' key='s2'>
+              <div className='bk-cal-head'>
+                <h3>Pick a time.</h3>
+                {need && (
+                  <button type='button' className={`bk-copy ${copied ? 'ok' : ''}`} onClick={copy}>
+                    {copied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
+                    {copied ? 'Copied. Paste it into the booking form' : 'Copy your area for the booking form'}
+                  </button>
+                )}
+              </div>
+              <div className='bk-screen'>
+                {open && <iframe src={bookingEmbedUrl(BOOKING_URL)} title='Pick a time for your roadmap review' />}
+              </div>
+              <a href={BOOKING_URL} target='_blank' rel='noopener noreferrer' className='bk-open'>
+                Calendar not showing? Open it in a new tab <ExternalLinkIcon aria-hidden />
+              </a>
+            </section>
+          )}
+
+          <div className='bk-foot'>
+            <button type='button' className='bk-back' onClick={() => (step ? setStep(step - 1) : close())}>
+              {step ? (
+                <>
+                  <ArrowLeftIcon aria-hidden /> Back
+                </>
+              ) : (
+                'Cancel'
+              )}
+            </button>
+            {step === 1 && (
+              <button type='button' className='bk-next-btn' onClick={() => setStep(2)}>
+                Pick a time <ArrowRightIcon aria-hidden />
+              </button>
+            )}
+            {step === 2 && (
+              <button type='button' className='bk-next-btn' onClick={close}>
+                Done
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </dialog>
