@@ -1096,7 +1096,7 @@ body { background: #fff; }
 .la-guide-pill { left: 50%; transform: translate(-50%, 140%); display: flex; align-items: center; gap: 10px; height: 48px;
   max-width: min(420px, calc(100vw - 150px)); padding: 0 14px 0 9px; border-radius: 999px; font-size: 14px; font-weight: 500; }
 .la-guide-pill svg { width: 17px; height: 17px; flex: none; color: #c4b5fd; }
-.la-guide-top { right: max(16px, calc(env(safe-area-inset-right) + 12px)); transform: translateY(140%); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; }
+.la-guide-top { position: static; flex: none; transform: translateY(140%); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; }
 .la-guide-top svg { width: 19px; height: 19px; }
 .la-guide-top:hover, .la-guide-pill:hover { border-color: rgb(196 181 253 / .5); }
 .la-guide[data-show] .la-guide-pill { transform: translate(-50%, 0); opacity: 1; }
@@ -1126,7 +1126,7 @@ body { background: #fff; }
 }
 
 /* Roadmap Review pill: always on screen, above back to top (after the LAC platform's Player Hub pill) */
-.la-hub { pointer-events: auto; position: fixed; z-index: 71; right: max(16px, calc(env(safe-area-inset-right) + 12px)); bottom: max(78px, calc(env(safe-area-inset-bottom) + 72px));
+.la-hub { pointer-events: auto; position: relative;
   display: inline-flex; align-items: center; gap: 10px; padding: 6px 18px 6px 6px; border-radius: 999px; text-decoration: none; color: #fff; isolation: isolate;
   background: linear-gradient(rgb(18 10 40 / .9), rgb(18 10 40 / .9)) padding-box, linear-gradient(120deg, #67e8f9, #8b5cf6 40%, #c026d3 75%, #f0abfc) border-box;
   border: 1.5px solid transparent; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
@@ -1144,3 +1144,8 @@ body { background: #fff; }
 .la-hub:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 @keyframes la-hub-glow { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .la-hub::before { animation: none; } .la-hub { transition: none; } }
+
+/* Roadmap Review and back to top sit side by side at the bottom right; on narrower screens the row lifts above the section pill */
+.la-dock { position: fixed; z-index: 71; right: max(16px, calc(env(safe-area-inset-right) + 12px)); bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+  display: flex; align-items: center; gap: 10px; pointer-events: none; }
+@media (max-width: 900px) { .la-dock { bottom: max(78px, calc(env(safe-area-inset-bottom) + 72px)); } }

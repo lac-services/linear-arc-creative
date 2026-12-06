@@ -6,7 +6,7 @@ import { ArrowUpIcon, ListIcon, XIcon } from 'lucide-react'
 /* ---------------------------------------------------------------------------------------------------------------
  * "On this page", carried over from the LAC platform's article jumper: once the reader is past the hero, a small
  * glass pill (bottom centre, thumb reach) shows the section being read and how far down the page they are; a tap
- * opens the list of sections. On the right, a back-to-top button, and above it the Roadmap Review pill.
+ * opens the list of sections. On the right, the Roadmap Review pill with back to top beside it.
  * ------------------------------------------------------------------------------------------------------------- */
 
 const SECTIONS = [
@@ -131,30 +131,32 @@ export default function PageGuide() {
         {open ? <XIcon aria-hidden /> : <ListIcon aria-hidden />}
       </button>
       {/* Roadmap Review, always within reach (like the Lashings Player Hub pill on the LAC platform): opens the booking flow */}
-      <a
-        href='#contact'
-        className='la-hub'
-        tabIndex={visible ? 0 : -1}
-        onClick={e => {
-          e.preventDefault()
-          setOpen(false)
-          window.dispatchEvent(new Event('la:book'))
-        }}
-      >
-        <span className='la-hub-mark' aria-hidden>
-          <svg viewBox='150 150 760 640'>
-            <path d='M265 705A300 300 0 0 1 741 456' fill='none' stroke='#fff' strokeWidth='64' strokeLinecap='round' />
-            <line x1='512' y1='718' x2='862' y2='298' stroke='#fff' strokeWidth='50' strokeLinecap='round' />
-            <circle cx='600' cy='230' r='50' fill='#67e8f9' />
-          </svg>
-        </span>
-        <span className='la-hub-text'>
-          <small>Linear Arc</small>Roadmap Review
-        </span>
-      </a>
-      <button type='button' className='la-guide-top' aria-label='Back to top' tabIndex={visible ? 0 : -1} onClick={toTop}>
-        <ArrowUpIcon aria-hidden strokeWidth={2.3} />
-      </button>
+      <div className='la-dock'>
+        <a
+          href='#contact'
+          className='la-hub'
+          tabIndex={visible ? 0 : -1}
+          onClick={e => {
+            e.preventDefault()
+            setOpen(false)
+            window.dispatchEvent(new Event('la:book'))
+          }}
+        >
+          <span className='la-hub-mark' aria-hidden>
+            <svg viewBox='150 150 760 640'>
+              <path d='M265 705A300 300 0 0 1 741 456' fill='none' stroke='#fff' strokeWidth='64' strokeLinecap='round' />
+              <line x1='512' y1='718' x2='862' y2='298' stroke='#fff' strokeWidth='50' strokeLinecap='round' />
+              <circle cx='600' cy='230' r='50' fill='#67e8f9' />
+            </svg>
+          </span>
+          <span className='la-hub-text'>
+            <small>Linear Arc</small>Roadmap Review
+          </span>
+        </a>
+        <button type='button' className='la-guide-top' aria-label='Back to top' tabIndex={visible ? 0 : -1} onClick={toTop}>
+          <ArrowUpIcon aria-hidden strokeWidth={2.3} />
+        </button>
+      </div>
     </div>
   )
 }
