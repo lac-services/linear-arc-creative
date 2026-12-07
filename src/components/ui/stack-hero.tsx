@@ -813,7 +813,7 @@ const COPY = {
   eyebrow: 'Your personal stack',
   headline: ['We build your', 'personal stack,', 'layer by'],
   accentWord: 'layer.',
-  body: 'Your data, your context, the AI that thinks with it and the automations that act on it, in one system you understand and own.',
+  body: 'Your data, your context, built on an integrated autonomy layer that thinks, and acts proactively; a system you understand and own.',
   primaryCta: 'Schedule a chat',
   secondaryCta: ''
 }

@@ -1,0 +1,14 @@
+name: Change request
+description: New content, a design change or a new feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What should change }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Why, description: Who it helps and how }
+  - type: textarea
+    id: refs
+    attributes: { label: References, description: Screenshots, links or examples }

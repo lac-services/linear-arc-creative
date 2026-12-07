@@ -1,0 +1,20 @@
+name: Something's broken
+description: A part of the site doesn't look or work right
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: What you saw, and what you expected instead }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Where, placeholder: "e.g. booking pop-up, step 2" }
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device and browser
+      multiple: true
+      options: [iPhone Safari, Android Chrome, Mac Safari, Mac Chrome, Windows Chrome, Windows Edge, Other]
+  - type: textarea
+    id: shots
+    attributes: { label: Screenshots, description: Drag images here }

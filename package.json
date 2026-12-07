@@ -1,12 +1,16 @@
 {
-  "name": "linear-arc-next",
-  "version": "0.1.0",
+  "name": "linear-arc-creative",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "preview": "npx --yes serve out -l 4173",
+    "qa": "node scripts/qa/qa.mjs chromium && node scripts/qa/qa.mjs webkit"
   },
   "dependencies": {
     "lucide-react": "^1.88.0",
@@ -17,13 +21,19 @@
     "simple-icons": "^16.40.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "playwright": "^1.63.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "description": "lineararccreative.com: the Linear Arc Creative website (Next.js static export on GitHub Pages)",
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -73,7 +73,7 @@ export default function Hero() {
         lines: ['Your digital consciousness,', 'switched'],
         lastWord: 'on.',
         subtext:
-          'We help individuals, creators and businesses navigate emerging technology, engineer intelligent digital systems, secure their digital assets and evolve with an AI-first world.¹'
+          'We help individuals, entrepreneurs, and businesses navigate emerging technology, engineer intelligent systems, secure digital assets, and evolve for the Quantum Leap.¹'
       }}
       links={{
         explore: CTA,
