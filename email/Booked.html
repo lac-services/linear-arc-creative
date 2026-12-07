@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>You're booked</title>
+</head>
+<body style="margin:0;padding:0;background:#efedf7;">
+<!-- Preheader: the line inbox apps show after the subject -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Your roadmap review: <?= when ?>. Meet link inside.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#efedf7;">
+<tr><td align="center" style="padding:20px 12px;">
+<table role="presentation" width="520" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:520px;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;">
+
+  <!-- Header: deep-space band with the mark -->
+  <tr><td style="background:#140c2c;background-image:linear-gradient(120deg,#1a103a,#0e0a22 55%,#26144a);border-radius:20px 20px 0 0;padding:18px 26px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td style="vertical-align:middle;padding-right:10px;"><img src="https://lineararccreative.com/email/mark.png" width="28" height="28" alt="" style="display:block;border:0;"></td>
+      <td style="vertical-align:middle;font-size:13px;font-weight:800;letter-spacing:2px;color:#ffffff;">LINEAR ARC <span style="color:#b9a3ff;">CREATIVE</span></td>
+    </tr></table>
+  </td></tr>
+
+  <!-- Body: one compact block -->
+  <tr><td style="background:#ffffff;padding:26px 26px 24px;border-radius:0 0 20px 20px;">
+    <h1 style="margin:0 0 4px;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-0.4px;color:#14151f;">You're booked, <?= firstName ?>.</h1>
+    <p style="margin:0 0 16px;font-size:15px;line-height:1.5;color:#545869;"><b style="color:#14151f;"><?= day ?></b> · <?= time ?> PT · 30 min on Google Meet</p>
+    <? if (area) { ?><p style="margin:-8px 0 16px;font-size:13.5px;color:#676a78;">About: <?= area ?></p><? } ?>
+    <? if (meetUrl) { ?>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td style="border-radius:999px;background:#6d28d9;background-image:linear-gradient(110deg,#b9a3ff,#7c3aed 55%,#5b21b6);">
+        <a href="<?= meetUrl ?>" style="display:inline-block;padding:11px 22px;font-size:14.5px;font-weight:700;color:#ffffff;text-decoration:none;">Join on Google Meet</a>
+      </td>
+    </tr></table>
+    <? } ?>
+    <p style="margin:16px 0 0;font-size:13.5px;line-height:1.55;color:#676a78;">We'll cover where you are, what's worth doing first and what it would take. No prep needed. Need another time? Use the link in Google's invite or just reply.</p>
+  </td></tr>
+
+  <!-- Footer -->
+  <tr><td align="center" style="padding:14px 20px 4px;font-size:12px;line-height:1.6;color:#8a87a0;">
+    Linear Arc Creative · <a href="https://lineararccreative.com" style="color:#6d28d9;text-decoration:none;">lineararccreative.com</a>
+  </td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>
