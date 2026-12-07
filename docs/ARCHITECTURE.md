@@ -18,14 +18,14 @@ Visitor ──► lineararccreative.com (GitHub Pages, HTTPS)
 
 | Part | File | Notes |
 |---|---|---|
-| Header (glass capsule, section lens, scroll line) | `src/components/site/SiteNav.tsx` | Pinned; phone menu below 1080px |
+| Header (glass capsule, section lens, scroll line) | `src/components/site/SiteNav.tsx` | Pinned; mega menu below 1080px; icon call to action below 560px |
 | Hero ("switched on", setup cards, seal) | `src/components/site/Hero.tsx` → `src/components/ui/provably.tsx` | Accent colours follow the top setup card |
 | Background films | `HeroVideo.tsx`, `v2/V2Video.tsx` | 16:9 frame, max 1280px, paused off screen |
 | Your stack | `src/components/ui/stack-hero.tsx` | Five layers; opens on hover, or by itself on phones |
 | AI models, Why now, Security | `src/components/v2/Router.tsx`, `Gap.tsx`, `Clock.tsx` | The dark "signal layer" |
 | Review your roadmap (booking + message form) | `src/components/site/Sections.tsx`, `BookingFlow.tsx` | Three-step booking pop-up |
 | Page guide, Roadmap Review, back to top | `src/components/site/PageGuide.tsx` | One floating row after the hero |
-| Footer | `src/components/site/Footer.tsx` | |
+| Footer | `src/components/site/Footer.tsx` | Glass panel matching the header |
 
 Section order lives in `src/app/page.tsx`; metadata, fonts and the security policy in `src/app/layout.tsx`.
 

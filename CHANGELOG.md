@@ -2,6 +2,11 @@
 
 Visitor-facing changes and project milestones, newest first.
 
+## Unreleased
+- Phones: the header shows the Linear Arc Creative name; "Schedule a chat" becomes a round calendar button with an orbiting light.
+- Phones and tablets: the menu opens as a mega menu: section cards with icons and a line each, plus Schedule a chat and Email us.
+- Footer redesigned in the header's style: glass panel, aurora edge, page links as a rail (now including AI models), email button.
+
 ## 2026-12-07
 - New copy: hero ("…evolve for the Quantum Leap.") and the stack intro ("…integrated autonomy layer that thinks, and acts proactively…").
 - Repository set up with docs (architecture, runbook, QA, decisions), contributing and security guides, code owners, pull request and issue templates, and the QA suite in `scripts/qa/`.

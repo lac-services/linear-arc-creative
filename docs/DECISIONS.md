@@ -4,6 +4,7 @@ Short records of choices that shape the site, newest first. Add one when a choic
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-07 | Phone header: name stays, "Schedule a chat" becomes an icon; menu becomes a mega menu (after the LAC platform's) | The brand is visible on phones and the menu doubles as a map of the page |
 | 2026-12-07 | Original film kept in `assets/source/` and in Drive (Brand) | The site's films are graded copies; the original is needed to re-edit |
 | 2026-12-06 | Branded confirmation email sent by Apps Script on team@, in addition to Google's invite | Google's own email can't be restyled; the script needs no server and no stored secrets |
 | 2026-12-06 | Visitors pick a 30-minute slot on the week chart before Google's calendar | Faster booking; Google doesn't allow pre-selecting a time, so the pick is shown above its calendar |

@@ -258,8 +258,17 @@ for (const [eng, bt] of [['chromium', chromium], ['webkit', webkit]].filter(e =>
     } else {
       await p.click('.la-nav-menu'); await p.waitForTimeout(300)
       ok(tag, 'nav', 'phone menu opens', await p.isVisible('#la-mobile-menu'))
+      ok(tag, 'nav', 'phone menu fits the screen', await p.evaluate(() => { const m = document.querySelector('#la-mobile-menu').getBoundingClientRect(); return m.bottom <= innerHeight && m.right <= innerWidth && m.left >= 0 }))
+      ok(tag, 'nav', 'phone menu takes focus', await p.evaluate(() => !!document.activeElement?.closest('#la-mobile-menu')))
       await p.keyboard.press('Escape'); await p.waitForTimeout(200)
       ok(tag, 'nav', 'Esc closes phone menu', !(await p.isVisible('#la-mobile-menu')))
+      ok(tag, 'nav', 'focus returns to the menu button', await p.evaluate(() => document.activeElement?.classList.contains('la-nav-menu')))
+      await p.click('.la-nav-menu'); await p.waitForTimeout(300); await p.mouse.click(w / 2, h - 30); await p.waitForTimeout(250)
+      ok(tag, 'nav', 'tapping outside closes phone menu', !(await p.isVisible('#la-mobile-menu')))
+      await p.click('.la-nav-menu'); await p.waitForTimeout(300); await p.click('.la-mega-book'); await p.waitForTimeout(1000)
+      ok(tag, 'nav', 'phone menu Schedule a chat opens booking', await dlgOpen(p))
+      await closeDlg(p)
+      ok(tag, 'nav', 'header shows the name on phones', await p.evaluate(() => document.querySelector('.la-nav-brand .la-word').getBoundingClientRect().width > 60))
       for (const id of ['stack', 'models', 'why', 'safe']) {
         await p.click('.la-nav-menu'); await p.waitForTimeout(250)
         await p.click(`#la-mobile-menu a[href="#${id}"]`); await p.waitForTimeout(300); await settle(p)
@@ -343,6 +352,12 @@ for (const [eng, bt] of [['chromium', chromium], ['webkit', webkit]].filter(e =>
       a = await new AxeBuilder({ page: p }).analyze()
       ok(`${eng} ${w}`, 'a11y', 'axe: guide list open', a.violations.length === 0, a.violations.map(v => v.id).join(','))
       await p.keyboard.press('Escape')
+      if (mobile) {
+        await p.click('.la-nav-menu'); await p.waitForTimeout(500)
+        a = await new AxeBuilder({ page: p }).include('.la-nav').analyze()
+        ok(`${eng} ${w}`, 'a11y', 'axe: phone menu open', a.violations.length === 0, a.violations.map(v => v.id + ':' + v.nodes.map(n => n.target).join(';')).join(','))
+        await p.keyboard.press('Escape'); await p.waitForTimeout(300)
+      }
       await p.evaluate(() => window.dispatchEvent(new Event('la:book'))); await p.waitForTimeout(700)
       for (const s of [0, 1]) {
         if (s === 1) { await p.click('.bk-areas button >> nth=0'); await p.waitForTimeout(800) }

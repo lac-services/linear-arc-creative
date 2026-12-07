@@ -1,7 +1,17 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { MenuIcon, XIcon } from 'lucide-react'
+import {
+  ArrowRightIcon,
+  CalendarClockIcon,
+  LayersIcon,
+  MailIcon,
+  MenuIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+  TrendingUpIcon,
+  XIcon
+} from 'lucide-react'
 
 /* ---------------------------------------------------------------------------------------------------------------
  * The one menu: a glass capsule pinned at the top of every screen. A lens glides to the section you are reading,
@@ -9,6 +19,14 @@ import { MenuIcon, XIcon } from 'lucide-react'
  * ------------------------------------------------------------------------------------------------------------- */
 
 export const CTA = { label: 'Schedule a chat', href: '#contact' }
+
+// The phone menu: each section with its own icon and line, so the menu reads like a map of the page
+const MEGA = [
+  { href: '#stack', label: 'Your stack', line: 'Five layers, one system you own.', Icon: LayersIcon },
+  { href: '#models', label: 'AI models', line: 'Every major AI model, on call for you.', Icon: SparklesIcon },
+  { href: '#why', label: 'Why now', line: 'Too much tech, thrown at you all at once.', Icon: TrendingUpIcon },
+  { href: '#safe', label: 'Security', line: 'Secure today, and for what’s next.', Icon: ShieldCheckIcon }
+]
 
 const LINKS = [
   { label: 'Your stack', href: '#stack' },
@@ -37,6 +55,8 @@ export default function SiteNav() {
   const [lens, setLens] = useState<{ x: number; w: number } | null>(null)
   const railRef = useRef<HTMLElement>(null)
   const barRef = useRef<HTMLSpanElement>(null)
+  const megaRef = useRef<HTMLDivElement>(null)
+  const menuBtnRef = useRef<HTMLButtonElement>(null)
 
   // Scroll progress, written straight to the aurora line (no re-render per frame)
   useEffect(() => {
@@ -103,18 +123,28 @@ export default function SiteNav() {
     return () => window.removeEventListener('resize', place)
   }, [active])
 
+  // Phone menu: Esc closes it, focus moves in and comes back to the button (the scrim keeps the page behind out of reach)
   useEffect(() => {
     if (!open) return
 
+    const btn = menuBtnRef.current
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onResize = () => window.innerWidth > 1080 && setOpen(false)
 
+    megaRef.current?.querySelector<HTMLElement>('a, button')?.focus({ preventScroll: true })
     window.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
 
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', onResize)
+      btn?.focus({ preventScroll: true })
+    }
   }, [open])
 
   return (
-    <header className='la-nav'>
+    <header className='la-nav' data-open={open ? '' : undefined}>
+      {open && <button type='button' className='la-mega-scrim' aria-label='Close menu' tabIndex={-1} onClick={() => setOpen(false)} />}
       <div className={`la-pod ${open ? 'open' : ''}`}>
         <span className='la-pod-haze' aria-hidden />
         <div className='la-nav-in'>
@@ -136,11 +166,13 @@ export default function SiteNav() {
               </a>
             ))}
           </nav>
-          <a href={CTA.href} className='la-nav-cta'>
+          <a href={CTA.href} className='la-nav-cta' aria-label={CTA.label}>
             <span className='la-orb' aria-hidden />
-            {CTA.label}
+            <CalendarClockIcon className='la-cta-ico' aria-hidden />
+            <span className='la-cta-text'>{CTA.label}</span>
           </a>
           <button
+            ref={menuBtnRef}
             type='button'
             className='la-nav-menu'
             aria-expanded={open}
@@ -152,18 +184,52 @@ export default function SiteNav() {
           </button>
         </div>
         {open && (
-          <nav id='la-mobile-menu' className='la-nav-sheet' aria-label='Main'>
-            {LINKS.map(l => (
-              <a
-                key={l.href}
-                href={l.href}
-                aria-current={active === l.href ? 'location' : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {l.label}
-              </a>
-            ))}
-          </nav>
+          <div id='la-mobile-menu' className='la-mega' ref={megaRef}>
+            <nav aria-label='Main' className='la-mega-grid'>
+              {MEGA.map(({ href, label, line, Icon }, i) => (
+                <a
+                  key={href}
+                  href={href}
+                  className='la-mega-card'
+                  style={{ ['--d' as string]: `${i * 45}ms` }}
+                  aria-current={active === href ? 'location' : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  <span className='la-mega-ico' aria-hidden>
+                    <Icon />
+                  </span>
+                  <span className='la-mega-text'>
+                    <b>{label}</b>
+                    <small>{line}</small>
+                  </span>
+                  <ArrowRightIcon className='la-mega-go' aria-hidden />
+                </a>
+              ))}
+            </nav>
+            <div className='la-mega-cta' style={{ ['--d' as string]: '200ms' }}>
+              <p>
+                <b>Review your roadmap</b>
+                <small>30 minutes on Google Meet. No prep needed.</small>
+              </p>
+              <div className='la-mega-actions'>
+                <button
+                  type='button'
+                  className='la-mega-book'
+                  onClick={() => {
+                    setOpen(false)
+                    window.dispatchEvent(new Event('la:book'))
+                  }}
+                >
+                  <CalendarClockIcon aria-hidden />
+                  Schedule a chat
+                </button>
+                <a className='la-mega-mail' href='mailto:team@lineararccreative.com' onClick={() => setOpen(false)}>
+                  <MailIcon aria-hidden />
+                  Email us
+                </a>
+              </div>
+            </div>
+          </div>
         )}
         <span className='la-aurora' ref={barRef} aria-hidden />
       </div>
