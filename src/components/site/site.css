@@ -902,8 +902,11 @@
 /* The grey tone, contrast, soft edge and 20% strength are baked into the -v2 files themselves,
    so the browser paints a plain video instead of re-filtering and re-blending it on every scroll frame */
 .la-hero-video { background: #fff; transform: translateZ(0); }
-.la-hero-video video, .la-hero-video img { width: max(100vw, 177.8vh); height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-@media (max-width: 640px) { .la-hero-video video, .la-hero-video img { width: 260vw; opacity: .8; } }
+/* The film plays in a fixed 16:9 frame (never wider than 1280px) instead of being blown up to fill the screen,
+   so it keeps its proportions and sharpness on every screen; its edges fade into the page */
+.la-hero-video video, .la-hero-video img { width: min(1280px, 100vw); height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); }
+@media (max-width: 640px) { .la-hero-video video, .la-hero-video img { width: 150vw; opacity: .8; } }
 
 /* Let the backdrop show through: page surfaces become see-through tints */
 body { background: #fff; }
@@ -914,11 +917,31 @@ body { background: #fff; }
 .la-peach { background: color-mix(in srgb, var(--peach-bg) 60%, transparent); }
 .la-sky { background: color-mix(in srgb, var(--sky-bg) 60%, transparent); }
 
-@media (max-width: 1023px) { .cv-hero .cv-floats { margin-top: 76px; } }
-/* The wax seal also shows on narrower screens, centred at the foot of the hero */
-@media (max-width: 1023px) {
-  .cv-hero .cv-badge { display: block !important; position: relative; left: auto; bottom: auto; width: 118px; height: 118px; font-size: 8px; margin: 8px auto 28px; }
+@media (max-width: 1023px) { .cv-hero .cv-floats { margin-top: 40px; gap: 22px 28px; padding-bottom: 8px; } }
+
+/* Hero height follows its content: no full-screen box, so no empty band under the menu or above the logos */
+.cv-hero, .cv-hero .cv-panel { min-height: 0 !important; }
+.cv-hero .cv-panel > section { padding-top: 28px; padding-bottom: 12px; }
+@media (min-width: 1024px) { .cv-hero .cv-panel > section { padding-top: calc(36 * var(--cv-u)); padding-bottom: calc(70 * var(--cv-u)); } }
+
+/* The wax seal sits between the card stack and the call to action, at the end of the stack's connector line */
+@media (min-width: 1024px) {
+  .cv-hero .cv-badge { bottom: auto; top: calc(var(--seal-y, 330) * var(--cv-u)); left: calc(50% + var(--seal-x, 250) * var(--cv-u)); }
 }
+/* On narrower screens it follows the card stack, tucked up against it */
+@media (max-width: 1023px) {
+  .cv-hero .cv-badge { display: block !important; position: relative; left: auto; bottom: auto; width: 104px; height: 104px; font-size: 7px; margin: -6px auto 0; flex: 0 0 auto; }
+  .cv-hero .cv-floats > .cv-badge { flex-basis: 100%; max-width: 104px; }
+}
+
+/* Accent colours follow the sample setup on top of the stack, the way the seal and cards change together */
+.cv-hero .cv-toggle[aria-checked='true'] .cv-toggle-track { border-color: var(--cv-accent); background: var(--cv-accent-tint);
+  box-shadow: inset 0 0.02em 0.06em color-mix(in srgb, var(--cv-accent) 18%, transparent), 0 0.06em 0.2em -0.04em color-mix(in srgb, var(--cv-accent) 50%, transparent); }
+.cv-hero .cv-toggle[aria-checked='true'] .cv-toggle-seal { color: var(--cv-accent); }
+.cv-hero .cv-arrow.cv-solid { --cv-gradient: linear-gradient(110deg, var(--cv-accent-light), var(--cv-accent) 50%, var(--cv-accent-deep));
+  box-shadow: 0 16px 30px -16px color-mix(in srgb, var(--cv-accent) 80%, transparent); }
+.cv-hero .cv-stats-card > span:first-child { background: var(--cv-accent-tint); color: var(--cv-accent); }
+.cv-hero .cv-toggle[aria-checked='true'] .cv-toggle-track, .cv-hero .cv-toggle[aria-checked='true'] .cv-toggle-seal, .cv-hero .cv-stats-card > span:first-child { transition: none; }
 
 /* Booking: pick a time on the Google booking page, or send a message */
 .la-book-col { display: grid; gap: 14px; min-width: 0; }
@@ -1000,6 +1023,8 @@ body { background: #fff; }
 
 /* Scroll smoothness */
 [data-offscreen] *, [data-offscreen] *::before, [data-offscreen] *::after { animation-play-state: paused !important; }
+/* The booking pop-up can open from anywhere on the page, so it never pauses with its section */
+[data-offscreen] dialog[open], [data-offscreen] dialog[open] *, [data-offscreen] dialog[open] *::before, [data-offscreen] dialog[open] *::after { animation-play-state: running !important; }
 
 /* Dark top bar, matching the footer. Solid, so nothing behind it has to be blurred while scrolling */
 
@@ -1096,7 +1121,7 @@ body { background: #fff; }
 .la-guide-pill { left: 50%; transform: translate(-50%, 140%); display: flex; align-items: center; gap: 10px; height: 48px;
   max-width: min(420px, calc(100vw - 150px)); padding: 0 14px 0 9px; border-radius: 999px; font-size: 14px; font-weight: 500; }
 .la-guide-pill svg { width: 17px; height: 17px; flex: none; color: #c4b5fd; }
-.la-guide-top { position: static; flex: none; transform: translateY(140%); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; }
+.la-guide-top { position: relative; bottom: auto; flex: none; transform: translateY(140%); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; }
 .la-guide-top svg { width: 19px; height: 19px; }
 .la-guide-top:hover, .la-guide-pill:hover { border-color: rgb(196 181 253 / .5); }
 .la-guide[data-show] .la-guide-pill { transform: translate(-50%, 0); opacity: 1; }
@@ -1138,14 +1163,21 @@ body { background: #fff; }
 .la-hub-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; flex: none;
   background: linear-gradient(140deg, #a78bfa, #6d28d9); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35); }
 .la-hub-mark svg { width: 20px; height: 20px; }
-.la-hub-text { display: grid; font-size: 14.5px; font-weight: 600; line-height: 1.1; }
+.la-hub-text { display: grid; font-size: 14.5px; font-weight: 600; line-height: 1.1; white-space: nowrap; }
 .la-hub-text small { font-size: 10px; font-weight: 600; letter-spacing: .08em; color: #a5f3fc; }
 .la-guide[data-show] .la-hub:hover { transform: translateY(-2px); }
 .la-hub:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 @keyframes la-hub-glow { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .la-hub::before { animation: none; } .la-hub { transition: none; } }
 
-/* Roadmap Review and back to top sit side by side at the bottom right; on narrower screens the row lifts above the section pill */
-.la-dock { position: fixed; z-index: 71; right: max(16px, calc(env(safe-area-inset-right) + 12px)); bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+/* One floating row, centred at the foot of the screen: section list (round) · Roadmap Review · back to top */
+.la-dock { position: fixed; z-index: 71; left: 50%; bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px)); transform: translateX(-50%);
   display: flex; align-items: center; gap: 10px; pointer-events: none; }
-@media (max-width: 900px) { .la-dock { bottom: max(78px, calc(env(safe-area-inset-bottom) + 72px)); } }
+.la-guide-pill { position: relative; left: auto; bottom: auto; transform: translateY(140%); width: 48px; height: 48px; padding: 0; justify-content: center; border-radius: 50%; max-width: none; flex: none; }
+.la-guide[data-show] .la-guide-pill { transform: none; }
+.la-guide-pill .la-guide-ring { position: absolute; inset: 4px; width: auto; height: auto;
+  -webkit-mask: radial-gradient(circle, transparent 17px, #000 18px); mask: radial-gradient(circle, transparent 17px, #000 18px); }
+.la-guide-pill svg { width: 18px; height: 18px; }
+.la-guide-sheet { bottom: calc(max(16px, calc(env(safe-area-inset-bottom) + 12px)) + 62px); }
+.la-guide[data-open] .la-hub, .la-guide[data-open] .la-guide-top { opacity: .35; pointer-events: none; }
+@media (max-width: 360px) { .la-hub { padding-right: 12px; } .la-hub-text { font-size: 13.5px; } .la-dock { gap: 8px; } }

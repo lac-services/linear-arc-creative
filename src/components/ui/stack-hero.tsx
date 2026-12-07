@@ -322,6 +322,13 @@ const BLOCK_CSS = `
 
 /* On small laptops the visual is too narrow for the app logos beside the text; the cards keep
    their number, icon, title and outputs. */
+/* Phones: the layer cards float beside the stack too, a little wider and in readable type */
+@media (max-width: 767px) {
+  .n3-float-card { width: 45% !important; font-size: 10.5px; margin-top: calc((2 - var(--i)) * 20px); }
+  .n3-float-left { left: -1% !important; }
+  .n3-float-right { left: 56% !important; }
+}
+
 @container (max-width: 640px) {
   .n3-stage-apps {
     display: none;
@@ -801,8 +808,6 @@ const SyntraDepthBackdrop = (props: SVGProps< SVGSVGElement>) => {
 
 // ───── components/motionuikit/sections/syntra/config.ts ─────
 // The dials: everything a designer is likely to tune lives here, in plain units.
-
-const EASE = [0.22, 1, 0.36, 1] as const
 
 const COPY = {
   eyebrow: 'Your personal stack',
@@ -1822,8 +1827,8 @@ const StageCard = ({ index, progress, open, lit, onHover }: StageCardProps) => {
 
   return (
     <li
-      style={{ top: pct(cornerY(index)), left: `${left}%`, width: `${width}%` }}
-      className='absolute -translate-y-1/2'
+      style={{ top: pct(cornerY(index)), left: `${left}%`, width: `${width}%`, '--i': index } as CSSProperties}
+      className={`n3-float-card absolute -translate-y-1/2 ${stage.side === 'left' ? 'n3-float-left' : 'n3-float-right'}`}
     >
       <m.div
         style={{ opacity, x }}
@@ -1857,7 +1862,7 @@ const StageCards = ({ progress, open, hovered, onHover }: StageCardsProps) => {
     <ul
       aria-label='How your stack works'
       aria-hidden={!open}
-      className='pointer-events-none absolute inset-0 m-0 hidden list-none p-0 text-[clamp(10px,1.7cqw,15px)] md:block'
+      className='pointer-events-none absolute inset-0 m-0 block list-none p-0 text-[clamp(8px,1.7cqw,15px)]'
     >
       {STAGES.map((stage, i) => (
         <StageCard key={stage.title} index={i} progress={progress} open={open} lit={hovered === i} onHover={onHover} />
@@ -1982,7 +1987,7 @@ type StageConnectorsProps = {
 // Hairlines from each card to its plate, from tablet up. They tilt and float with the stack.
 const StageConnectors = ({ progress, active, hovered }: StageConnectorsProps) => {
   return (
-    <div className='pointer-events-none absolute inset-0 hidden md:block'>
+    <div className='pointer-events-none absolute inset-0 block'>
       {STAGES.map((stage, i) => {
         const { edge, width } = STAGE_CARDS[stage.side]
         const cardEdge = stage.side === 'left' ? (edge + width) * 10 : (100 - edge - width) * 10
@@ -2009,25 +2014,6 @@ const StageConnectors = ({ progress, active, hovered }: StageConnectorsProps) =>
 
 // ───── components/motionuikit/sections/syntra/stage-list.tsx ─────
 // Third-party Imports
-
-// On a phone the visual is too narrow for cards beside it, so they sit below it as a grid.
-const StageList = ({ reduce }: { reduce: boolean }) => {
-  return (
-    <m.ul
-      initial={reduce ? false : { opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
-      aria-label='How your stack works'
-      className='m-0 grid list-none grid-cols-1 gap-2.5 p-0 text-[13px] sm:grid-cols-2 md:hidden'
-    >
-      {STAGES.map((stage, i) => (
-        <li key={stage.title} className='n3-stage-card px-[1.05em] py-[0.95em]'>
-          <StageCardBody index={i} />
-        </li>
-      ))}
-    </m.ul>
-  )
-}
 
 // ───── components/motionuikit/sections/syntra/core-visual.tsx ─────
 // Third-party Imports
@@ -2158,6 +2144,19 @@ const CoreVisual = () => {
   }
 
   // A mouse opens it by hovering the core. Touch and keyboard have no hover, so they toggle instead.
+  // Phones have no hover: the stack comes apart by itself once it is well in view, and closes again when it leaves
+  useEffect(() => {
+    const el = visualRef.current
+
+    if (!el || reduce || !window.matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) return
+
+    const io = new IntersectionObserver(([e]) => setOpen(e.intersectionRatio >= 0.55), { threshold: [0, 0.55] })
+
+    io.observe(el)
+
+    return () => io.disconnect()
+  }, [reduce])
+
   const handleCoreClick = (e: MouseEvent< HTMLButtonElement>) => {
     if (e.detail === 0 || pointerType.current !== 'mouse') setOpen(v => !v)
   }
@@ -2174,7 +2173,7 @@ const CoreVisual = () => {
           ref={visualRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
-          className='n3-enter @container relative -my-[6%] -ml-[12.5%] aspect-square w-[125%] max-w-none md:mx-auto md:my-0 md:w-full md:max-w-[840px] lg:mx-0 lg:w-[104%] lg:max-w-none'
+          className='n3-enter @container relative -my-[2%] aspect-square w-full max-w-none md:mx-auto md:my-0 md:max-w-[840px] lg:mx-0 lg:w-[104%] lg:max-w-none'
         >
           <div className='absolute inset-0'>
             <div aria-hidden className='n3-halo pointer-events-none absolute inset-[6%]' />
@@ -2255,7 +2254,6 @@ const CoreVisual = () => {
             className='focus-visible:outline-(color:--color-n3-accent) absolute top-[30%] left-[22%] h-[44%] w-[56%] cursor-default rounded-[3rem] focus-visible:outline-2 focus-visible:outline-offset-4'
           />
         </div>
-        <StageList reduce={reduce} />
       </>
     </LazyMotion>
   )

@@ -47,6 +47,19 @@ const WINDOWS = [
   { day: 4, label: 'Thu', from: 11 * 60 + 45, to: 12 * 60 + 30 }
 ]
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+const SLOT = 30
+
+// The 30-minute slots Google's schedule offers: back to back from the start of each window
+const slotsFor = (w: (typeof WINDOWS)[number]) => {
+  const out: number[] = []
+
+  for (let m = w.from; m + SLOT <= w.to; m += SLOT) out.push(m)
+
+  return out
+}
+
+type Slot = { day: number; start: number }
 const AXIS_FROM = 11 * 60 + 30
 const AXIS_TO = 13 * 60 + 15
 
@@ -78,6 +91,32 @@ function laInstant(y: number, mo: number, d: number, mins: number) {
   const asLa = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute)
 
   return new Date(guess + (guess - asLa))
+}
+
+// The next date a weekly slot falls on that hasn't started yet, in Pacific time and the visitor's own
+function slotDate({ day, start }: Slot) {
+  const now = new Date()
+  const la = new Intl.DateTimeFormat('en-US', { timeZone: TZ, year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short' })
+    .formatToParts(now)
+    .reduce<Record<string, string>>((a, p) => ({ ...a, [p.type]: p.value }), {})
+  const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(la.weekday)
+  const base = Date.UTC(+la.year, +la.month - 1, +la.day)
+
+  for (let add = 0; add < 15; add++) {
+    if ((wd + add) % 7 !== day) continue
+    const dt = new Date(base + add * 864e5)
+    const at = laInstant(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate(), start)
+
+    if (at.getTime() <= now.getTime()) continue
+
+    return {
+      pacific: `${new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short' }).format(at)}, ${hm(start)}–${hm(start + SLOT)} PT`,
+      local: new Intl.DateTimeFormat(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(at),
+      dayOfMonth: dt.getUTCDate()
+    }
+  }
+
+  return null
 }
 
 type Next = { label: string; local: string; day: number } | null
@@ -127,11 +166,19 @@ function useSchedule() {
   return state
 }
 
-function WeekChart({ nextDay }: { nextDay?: number }) {
+function WeekChart({ nextDay, picked, onPick }: { nextDay?: number; picked?: Slot | null; onPick?: (slot: Slot) => void }) {
   const pos = (m: number) => ((m - AXIS_FROM) / (AXIS_TO - AXIS_FROM)) * 100
 
   return (
-    <div className='bk-week' role='img' aria-label='Call times each week, Pacific time: Monday 11:45 to 12:30, Tuesday 12:30 to 1:00, Wednesday 12:00 to 1:00, Thursday 11:45 to 12:30'>
+    <div
+      className={`bk-week ${onPick ? 'pick' : ''}`}
+      role={onPick ? 'group' : 'img'}
+      aria-label={
+        onPick
+          ? 'Choose a 30-minute call time, Pacific time'
+          : 'Call times each week, Pacific time: Monday 11:45 to 12:30, Tuesday 12:30 to 1:00, Wednesday 12:00 to 1:00, Thursday 11:45 to 12:30'
+      }
+    >
       <div className='bk-week-axis' aria-hidden>
         {[12 * 60, 12 * 60 + 30, 13 * 60].map(m => (
           <span key={m} style={{ left: `${pos(m)}%` }}>
@@ -147,7 +194,30 @@ function WeekChart({ nextDay }: { nextDay?: number }) {
             <b>{d}</b>
             <div className='bk-week-lane'>
               {w ? (
-                <i className={nextDay === w.day ? 'next' : ''} style={{ left: `${pos(w.from)}%`, width: `${pos(w.to) - pos(w.from)}%` } as CSSProperties} />
+                <>
+                  <i className={nextDay === w.day ? 'next' : ''} style={{ left: `${pos(w.from)}%`, width: `${pos(w.to) - pos(w.from)}%` } as CSSProperties} />
+                  {onPick &&
+                    slotsFor(w).map(start => {
+                      const on = picked?.day === w.day && picked.start === start
+
+                      return (
+                        <button
+                          key={start}
+                          type='button'
+                          className={`bk-slot ${on ? 'on' : ''}`}
+                          style={{ left: `${pos(start)}%`, width: `${pos(start + SLOT) - pos(start)}%` }}
+                          aria-pressed={on}
+                          onClick={() => onPick({ day: w.day, start })}
+                        >
+                          <span>
+                            <span className='sr-only'>{DAY_NAMES[w.day]} </span>
+                            {hm(start)}–{hm(start + SLOT)}
+                            <span className='sr-only'> Pacific</span>
+                          </span>
+                        </button>
+                      )
+                    })}
+                </>
               ) : (
                 <small>No calls</small>
               )}
@@ -207,6 +277,7 @@ function BookingFlow({ open, onClose, sched }: { open: boolean; onClose: () => v
   const ref = useRef<HTMLDialogElement>(null)
   const [step, setStep] = useState(0)
   const [need, setNeed] = useState('')
+  const [slot, setSlot] = useState<Slot | null>(null)
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -238,7 +309,13 @@ function BookingFlow({ open, onClose, sched }: { open: boolean; onClose: () => v
     }
   }
 
+  const choose = (picked: Slot) => {
+    setSlot(picked)
+    window.setTimeout(() => setStep(2), ADVANCE_MS)
+  }
+
   const chosen = NEEDS.find(n => n.name === need)
+  const when = slot ? slotDate(slot) : null
 
   return (
     <dialog
@@ -275,6 +352,7 @@ function BookingFlow({ open, onClose, sched }: { open: boolean; onClose: () => v
             ) : (
               <p className='bk-chosen empty'>Nothing chosen yet</p>
             )}
+            {when && <p className='bk-chosen-time'>{when.pacific}</p>}
             <p className='bk-meta'>30 min · Google Meet · Pacific time</p>
           </div>
         </aside>
@@ -328,7 +406,8 @@ function BookingFlow({ open, onClose, sched }: { open: boolean; onClose: () => v
                   <BellIcon aria-hidden /> A reminder the day before
                 </li>
               </ul>
-              <WeekChart />
+              <p className='bk-pick-hint'>Tap a time to choose it</p>
+              <WeekChart picked={slot} onPick={choose} />
               {sched && !sched.sameZone && (
                 <p className='bk-note'>
                   In your time ({sched.zone.replace(/_/g, ' ')}): {WINDOWS.map(w => sched.local[w.day]).filter(Boolean).join(' · ')}
@@ -348,6 +427,18 @@ function BookingFlow({ open, onClose, sched }: { open: boolean; onClose: () => v
                   </button>
                 )}
               </div>
+              {when && slot && (
+                <p className='bk-picked'>
+                  <span className='bk-live' aria-hidden />
+                  <span>
+                    Your time: <b>{when.pacific}</b>
+                    {sched && !sched.sameZone && <small> ({when.local} your time)</small>}
+                    <small>
+                      Tap <b>{DAY_NAMES[slot.day].slice(0, 3)} {when.dayOfMonth}</b>, then <b>{hm(slot.start)}</b> in the calendar below to confirm it.
+                    </small>
+                  </span>
+                </p>
+              )}
               <div className='bk-screen'>
                 {open && <iframe src={bookingEmbedUrl(BOOKING_URL)} title='Pick a time for your roadmap review' referrerPolicy='strict-origin-when-cross-origin' />}
               </div>

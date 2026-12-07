@@ -5,8 +5,8 @@ import { ArrowUpIcon, ListIcon, XIcon } from 'lucide-react'
 
 /* ---------------------------------------------------------------------------------------------------------------
  * "On this page", carried over from the LAC platform's article jumper: once the reader is past the hero, a small
- * glass pill (bottom centre, thumb reach) shows the section being read and how far down the page they are; a tap
- * opens the list of sections. On the right, the Roadmap Review pill with back to top beside it.
+ * round button at the foot of the screen shows how far down the page they are; a tap opens the list of sections.
+ * Roadmap Review sits in the middle of the same row, back to top on the right.
  * ------------------------------------------------------------------------------------------------------------- */
 
 const SECTIONS = [
@@ -54,7 +54,7 @@ export default function PageGuide() {
       const max = document.documentElement.scrollHeight - window.innerHeight
 
       setPct(max > 0 ? Math.round(Math.min(1, window.scrollY / max) * 100) : 0)
-      setShow(window.scrollY > window.innerHeight * 0.8)
+      setShow(window.scrollY > window.innerHeight * 0.45)
     }
 
     const onScroll = () => {
@@ -92,7 +92,7 @@ export default function PageGuide() {
   }
 
   return (
-    <div className='la-guide' data-show={visible ? '' : undefined}>
+    <aside className='la-guide' aria-label='Page shortcuts' data-show={visible ? '' : undefined} data-open={open ? '' : undefined}>
       {open && <button type='button' className='la-guide-scrim' aria-label='Close the list' tabIndex={-1} onClick={() => setOpen(false)} />}
       {open && (
         <div className='la-guide-sheet' role='dialog' aria-label='On this page'>
@@ -117,21 +117,22 @@ export default function PageGuide() {
           </ol>
         </div>
       )}
-      <button
-        type='button'
-        className='la-guide-pill'
-        aria-expanded={open}
-        aria-label={`On this page${on >= 0 ? `, now reading ${SECTIONS[on].label}` : ''}, ${pct}% through`}
-        tabIndex={visible ? 0 : -1}
-        onClick={() => setOpen(v => !v)}
-        style={{ ['--pct' as string]: `${pct}%` }}
-      >
-        <span className='la-guide-ring' aria-hidden />
-        <span className='la-guide-now'>{on >= 0 ? SECTIONS[on].label : 'On this page'}</span>
-        {open ? <XIcon aria-hidden /> : <ListIcon aria-hidden />}
-      </button>
-      {/* Roadmap Review, always within reach (like the Lashings Player Hub pill on the LAC platform): opens the booking flow */}
+      {/* One row at the foot of the screen: section list on the left, Roadmap Review in the middle, back to top on the right */}
       <div className='la-dock'>
+        <button
+          type='button'
+          className='la-guide-pill'
+          aria-expanded={open}
+          aria-label={`On this page${on >= 0 ? `, now reading ${SECTIONS[on].label}` : ''}, ${pct}% through`}
+          title={on >= 0 ? SECTIONS[on].label : 'On this page'}
+          tabIndex={visible ? 0 : -1}
+          onClick={() => setOpen(v => !v)}
+          style={{ ['--pct' as string]: `${pct}%` }}
+        >
+          <span className='la-guide-ring' aria-hidden />
+          {open ? <XIcon aria-hidden /> : <ListIcon aria-hidden />}
+        </button>
+        {/* Roadmap Review, always within reach (like the Lashings Player Hub pill on the LAC platform): opens the booking flow */}
         <a
           href='#contact'
           className='la-hub'
@@ -157,6 +158,6 @@ export default function PageGuide() {
           <ArrowUpIcon aria-hidden strokeWidth={2.3} />
         </button>
       </div>
-    </div>
+    </aside>
   )
 }

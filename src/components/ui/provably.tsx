@@ -1098,12 +1098,12 @@ const PROVABLY_CSS = `
 }
 
 .cv-trust-logos {
-  gap: 22px 36px;
+  gap: 8px 20px;
 }
 
 @media (min-width: 1024px) {
   .cv-trust-logos {
-    gap: calc(56 * var(--cv-u));
+    gap: calc(40 * var(--cv-u));
   }
 }
 
@@ -1229,6 +1229,42 @@ export const SEAL_VIOLET: SealPalette = {
   hi: '#B9A3FF', mid: '#6D28D9', lo: '#3B0F8C', poolA: '#7C3AED', poolB: '#5B21B6',
   relief: '#7C3AED', shadow: '#2E1065', catchLight: '#c9c4ff', rimLight: '#d6d2ff'
 }
+
+// Blend a #rrggbb colour toward white (t > 0) or black (t < 0)
+const shade = (hex: string, t: number) => {
+  const n = parseInt(hex.slice(1), 16)
+  const to = t > 0 ? 255 : 0
+  const k = Math.abs(t)
+  const ch = (v: number) => Math.round(v + (to - v) * k)
+  const [r, g, b] = [ch((n >> 16) & 255), ch((n >> 8) & 255), ch(n & 255)]
+
+  return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`
+}
+
+/** A wax seal poured in any accent colour, built the same way as the violet one. */
+export const sealPalette = (accent: string): SealPalette =>
+  accent.toLowerCase() === '#6d28d9'
+    ? SEAL_VIOLET
+    : {
+        hi: shade(accent, 0.55),
+        mid: accent,
+        lo: shade(accent, -0.45),
+        poolA: shade(accent, 0.12),
+        poolB: shade(accent, -0.18),
+        relief: shade(accent, 0.12),
+        shadow: shade(accent, -0.6),
+        catchLight: shade(accent, 0.72),
+        rimLight: shade(accent, 0.8)
+      }
+
+/** The hero's accent, taken from the sample setup on top of the stack. */
+const accentVars = (accent: string) =>
+  ({
+    '--cv-accent': accent,
+    '--cv-accent-deep': shade(accent, -0.3),
+    '--cv-accent-light': shade(accent, 0.5),
+    '--cv-accent-tint': shade(accent, 0.88)
+  }) as CSSProperties
 
 // Rough width of uppercase bold lettering at a font size, used to decide whether a line must be squeezed onto its arc
 const textWidth = (text: string, size: number) => text.length * 0.66 * size
@@ -3243,7 +3279,8 @@ const FLIP = { duration: 0.65, ease: [0.65, 0, 0.35, 1] as const }
  * itself; only the headline toggle does
  */
 const StatusBadge = () => {
-  const { ENTRANCE, STATUS_BADGE, REDUCE } = useConfig()
+  const { ENTRANCE, STATUS_BADGE, REDUCE, CREDENTIALS } = useConfig()
+  const { credentialIndex } = useVerification()
 
   // The stamp's squash on impact as one transform string (scale first, then the tilt) so it runs natively
   const STAMP_REST = `scale(1, 1) rotate(${STATUS_BADGE.stampTilt}deg)`
@@ -3399,6 +3436,7 @@ const StatusBadge = () => {
               <CredentialWaxSeal
                 top={status}
                 bottom={STATUS_BADGE.tail}
+                palette={sealPalette(CREDENTIALS[credentialIndex]?.accent ?? '#6D28D9')}
                 active={reached}
                 lightRef={lightRef}
                 glowRef={glowRef}
@@ -3449,7 +3487,7 @@ const TrustStrip = () => {
   const { ENTRANCE, TRUST } = useConfig()
 
   return (
-    <div className='cv-container relative z-10 flex flex-col items-center pb-8 lg:pb-[max(28px,calc(46*var(--cv-u)))]'>
+    <div className='cv-container relative z-10 flex flex-col items-center pb-6 lg:pb-[max(20px,calc(32*var(--cv-u)))]'>
       <div className='cv-copy-halo cv-copy-halo-trust' aria-hidden />
       <motion.p
         className='cv-enter text-cv-muted text-[13px] font-semibold lg:text-[max(13px,calc(14*var(--cv-u)))]'
@@ -3459,7 +3497,7 @@ const TrustStrip = () => {
       >
         {TRUST.label}
       </motion.p>
-      <ul className='cv-trust-logos mt-5 flex max-w-[360px] flex-wrap items-center justify-center sm:max-w-none lg:mt-[max(16px,calc(24*var(--cv-u)))]'>
+      <ul className='cv-trust-logos mt-3 flex max-w-[380px] flex-wrap items-center justify-center sm:max-w-none lg:mt-[max(12px,calc(16*var(--cv-u)))]'>
         {TRUST.items.map((item, index) => (
           <motion.li
             key={item.name}
@@ -3468,8 +3506,8 @@ const TrustStrip = () => {
             animate={{ opacity: 1, transform: 'translateY(0px)' }}
             transition={{ duration: 0.45, delay: ENTRANCE.trust + 0.08 + index * 0.06, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className='font-orbitron text-[17px] font-bold tracking-[0.02em] text-[#5d5f6c] lg:text-[max(16px,calc(20*var(--cv-u)))]'>{item.name}</span>
-            <span className='text-[12.5px] font-medium'>{item.detail}</span>
+            <span className='text-[15px] font-bold tracking-[-0.01em] text-[#5d5f6c] lg:text-[max(15px,calc(18*var(--cv-u)))]'>{item.name}</span>
+            <span className='text-[12px] font-medium'>{item.detail}</span>
           </motion.li>
         ))}
       </ul>
@@ -3697,17 +3735,18 @@ const HeroCopy = () => {
 
 /* ---- hero-layout ---- */
 const HeroLayout = ({ className, backdrop }: { className?: string; backdrop?: ReactNode }) => {
-  const { HIDE_NAV } = useConfig()
+  const { HIDE_NAV, CREDENTIALS } = useConfig()
 
   // Hooks
-  const { rootRef } = useVerification()
+  const { rootRef, credentialIndex } = useVerification()
+  const accent = CREDENTIALS[credentialIndex]?.accent ?? '#6D28D9'
 
   return (
     <div
       id='top'
       ref={rootRef}
       data-slot='provably'
-      style={{ width: '100%' }}
+      style={{ width: '100%', ...accentVars(accent) }}
       className={cn('cv-hero font-cv-sans text-cv-ink antialiased', className)}
     >
       <style>{PROVABLY_CSS}</style>
@@ -3725,12 +3764,12 @@ const HeroLayout = ({ className, backdrop }: { className?: string; backdrop?: Re
             <div className='cv-floats cv-container'>
               <StatsCard />
               <CertificateCard />
+              <StatusBadge />
               <HeroDecor />
             </div>
           </div>
         </section>
         <TrustStrip />
-        <StatusBadge />
       </div>
       <CredentialDialog />
       <WaveOverlay />

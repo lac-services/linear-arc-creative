@@ -152,3 +152,23 @@
   .bk-live::after, .bk-dlg[open] .bk-console, .bk-pane { animation: none; }
   .bk-steps::after, .bk-progress i { transition: none; }
 }
+
+/* Picking a time on the week chart: each 30-minute slot lights up on hover and stays lit once chosen */
+.bk-pick-hint { margin: 6px 0 -2px; font-size: 13px; font-weight: 600; color: var(--vio); }
+.bk-week.pick .bk-week-lane i { opacity: .55; }
+.bk-slot { position: absolute; top: 3px; bottom: 3px; padding: 0; border: 0; border-radius: 6px; cursor: pointer; background: transparent; color: transparent;
+  display: grid; place-items: center; font: inherit; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums;
+  transition: background-color .18s ease, box-shadow .18s ease, color .18s ease; }
+.bk-slot + .bk-slot { box-shadow: inset 1px 0 0 rgb(255 255 255 / .18); }
+.bk-slot:hover, .bk-slot:focus-visible { background: linear-gradient(90deg, #22d3ee, #67e8f9); color: #08202a; box-shadow: 0 0 18px rgb(103 232 249 / .6); outline: none; }
+.bk-slot:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 18px rgb(103 232 249 / .6); }
+.bk-slot.on { background: linear-gradient(90deg, #22b07d, #3ce0a4); color: #06231a; box-shadow: 0 0 20px rgb(60 224 164 / .55); }
+.bk-slot span { white-space: nowrap; overflow: hidden; padding: 0 4px; }
+.bk-picked { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 12px; padding: 12px 14px; border-radius: 14px; font-size: 14px; line-height: 1.4; color: #fff;
+  background: rgb(60 224 164 / .08); border: 1px solid rgb(60 224 164 / .35); }
+.bk-picked .bk-live { margin-top: 6px; }
+.bk-picked > span:last-child { display: grid; gap: 2px; }
+.bk-picked small { font-size: 12.5px; color: var(--mist); }
+.bk-chosen-time { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; color: #3ce0a4;
+  background: rgb(60 224 164 / .08); border: 1px solid rgb(60 224 164 / .3); }
+@media (prefers-reduced-motion: reduce) { .bk-slot { transition: none; } }

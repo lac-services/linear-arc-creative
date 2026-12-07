@@ -27,8 +27,9 @@
 .v2-bgclip { position: absolute; inset: 110px 0 0; z-index: 0; clip-path: inset(0); pointer-events: none; }
 .v2-bgclip::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 160px; background: linear-gradient(var(--void), rgb(11 8 32 / 0)); }
 .v2-video { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; background: var(--void); }
-.v2-video video, .v2-video img { width: max(100vw, 177.8vh); height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-@media (max-width: 640px) { .v2-video video, .v2-video img { width: 260vw; } }
+.v2-video video, .v2-video img { width: min(1280px, 100vw); height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); }
+@media (max-width: 640px) { .v2-video video, .v2-video img { width: 150vw; } }
 :where(.v2) :where(h2, h3, p, ol, ul) { margin: 0; }
 .v2 :focus-visible { outline: 2px solid var(--vio); outline-offset: 3px; border-radius: 6px; }
 
@@ -136,11 +137,11 @@
 .v2-clock-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 32px 48px; align-items: end; }
 .v2-clock { text-align: right; }
 .v2-clock-days { display: flex; justify-content: flex-end; align-items: baseline; gap: 12px; }
-.v2-clock-days b { font-family: var(--font-orbitron), Orbitron, sans-serif; color: #fff; font-size: clamp(60px, 8.4vw, 124px); font-weight: 700; line-height: .95; letter-spacing: .01em;
+.v2-clock-days b { font-family: inherit; color: #fff; font-size: clamp(60px, 8.4vw, 124px); font-weight: 800; line-height: .95; letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums; text-shadow: 0 0 44px rgb(167 139 250 / 0.5); }
 .v2-clock-days span { color: var(--mist); font-size: 18px; }
 .v2-clock-hm { display: flex; justify-content: flex-end; gap: 24px; margin-top: 10px; color: var(--mist); font-size: 15px; }
-.v2-clock-hm b { font-family: var(--font-orbitron), Orbitron, sans-serif; color: #fff; font-size: 26px; font-weight: 700; margin-right: 4px; font-variant-numeric: tabular-nums; }
+.v2-clock-hm b { font-family: inherit; color: #fff; font-size: 26px; font-weight: 800; margin-right: 4px; font-variant-numeric: tabular-nums; }
 .v2-clock-cap { color: var(--dim); font-size: 13.5px; margin-top: 12px !important; }
 
 .v2-fuse { list-style: none; position: relative; height: 232px; margin-top: clamp(40px, 5vw, 64px); padding: 0; }
