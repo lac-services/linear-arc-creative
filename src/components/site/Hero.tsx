@@ -7,6 +7,46 @@ import { CTA } from './SiteNav'
 // Sample setups, one per kind of help we give. Illustrations, not client work.
 const CREDENTIALS: ProvablyCredential[] = [
   {
+    title: 'Forward-deployed engineers',
+    recipient: 'Your tools + your team',
+    before: 'Software bought, never properly set up',
+    accent: '#2563EB',
+    icon: 'network',
+    skills: ['In your team', 'Systems connected', 'AI on your own data', 'Documented handover']
+  },
+  {
+    title: 'Forward-deployed creatives',
+    recipient: 'Your brand + your team',
+    before: 'Briefs lost between agencies and freelancers',
+    accent: '#D9466F',
+    icon: 'signature',
+    skills: ['In your team', 'Brand and content', 'Creator campaigns', 'Results you can see']
+  },
+  {
+    title: 'Creative Link for brands',
+    recipient: 'Your brand + creators',
+    before: 'Guessing which creators fit, chasing DMs',
+    accent: '#D9466F',
+    icon: 'network',
+    skills: ['Brief and audience fit', 'Hand-picked shortlist', 'Terms and disclosure', 'Campaign results']
+  },
+  {
+    title: 'Creative Link for creators',
+    recipient: 'Your channels + brands',
+    before: 'Waiting for the right brand to find you',
+    accent: '#7C3AED',
+    icon: 'signature',
+    skills: ['Creator profile', 'Rates and media kit', 'Brand matches', 'Clear agreements']
+  },
+  {
+    title: 'Content system',
+    recipient: 'Notion + YouTube + Instagram',
+    before: 'Posting when there’s time, nothing reused',
+    accent: '#B45309',
+    icon: 'migrate',
+    skills: ['Content calendar', 'One video, many posts', 'Asset library', 'Monthly results']
+  },
+  {
     title: 'AI on your own documents',
     recipient: 'Claude + Google Drive',
     before: 'Answers buried in folders and old emails',
@@ -69,11 +109,11 @@ export default function Hero() {
     <Provably
       hideNav
       copy={{
-        eyebrow: 'Applied intelligence & advanced systems',
+        eyebrow: 'Contextual Intelligence, Creative Marketing & Secured Systems',
         lines: ['Your digital consciousness,', 'switched'],
         lastWord: 'on.',
         subtext:
-          'We help individuals, entrepreneurs, and businesses navigate emerging technology, engineer intelligent systems, secure digital assets, and evolve for the Quantum Leap.¹'
+          'We help entrepreneurs, brands and businesses navigate emerging technology, build creative assets, engineer intelligent systems, secure digital platforms, and evolve for the Quantum Leap.¹'
       }}
       links={{
         explore: CTA,

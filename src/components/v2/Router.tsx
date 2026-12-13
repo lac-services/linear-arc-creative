@@ -25,7 +25,7 @@ const MODELS = [
 ]
 
 const JOBS = [
-  { ask: 'Turn last month’s invoices into a cash-flow summary I can read in two minutes.', to: 'claude' },
+  { ask: 'Turn this week’s podcast into a newsletter and five captions in my voice.', to: 'claude' },
   { ask: 'Find this week’s client emails in Gmail and draft the replies.', to: 'gemini' },
   { ask: 'Give my team one assistant for everyday questions.', to: 'chatgpt' },
   { ask: 'Quote new jobs from our own price list and policies.', to: 'agent' }

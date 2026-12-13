@@ -7,16 +7,16 @@ const orbitron = Orbitron({ variable: '--font-orbitron', subsets: ['latin'], wei
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://lineararccreative.com'),
-  title: 'Linear Arc Creative: Engineering what comes next',
+  title: 'Linear Arc Creative: Brands, creators and the systems behind them',
   description:
-    'Linear Arc Creative is an applied intelligence and advanced systems studio in Los Angeles. We set up AI, build software and keep it secure for small businesses, creators and individuals.',
+    'Forward-deployed engineers for businesses and forward-deployed creatives for brands. AI, integrations and systems; brand, content and Creative Link. Los Angeles.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: 'Linear Arc Creative',
     url: 'https://lineararccreative.com/',
-    title: 'Linear Arc Creative: Engineering what comes next',
-    description: 'AI, software and security for small businesses, creators and individuals. Built in Los Angeles.',
+    title: 'Linear Arc Creative: Brands, creators and the systems behind them',
+    description: 'Forward-deployed engineers for businesses, forward-deployed creatives for brands. Built in Los Angeles.',
     images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Linear Arc Creative: Engineering what comes next.' }]
   },
   twitter: { card: 'summary_large_image', images: ['/og.jpg'] }
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#140c2c' }
 
 // What the page may load. GitHub Pages can't send security headers, so the policy rides in a meta tag.
-// Google Calendar is the only framed site; the message form posts to Google Forms.
+// Google Calendar is the only framed site; the message form posts to Google Forms; the booking API is an Apps Script web app.
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
@@ -34,7 +34,7 @@ const CSP = [
   "media-src 'self'",
   "font-src 'self'",
   'frame-src https://calendar.google.com',
-  "connect-src 'self' https://docs.google.com",
+  "connect-src 'self' https://docs.google.com https://script.google.com https://script.googleusercontent.com",
   "form-action 'self' https://docs.google.com",
   "base-uri 'self'",
   "object-src 'none'",

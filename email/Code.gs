@@ -18,12 +18,12 @@ const FROM_NAME = 'Linear Arc Creative'
 const REPLY_TO = 'team@lineararccreative.com'
 const TZ = 'America/Los_Angeles'
 const AREAS = [
-  'Applied intelligence for enterprise operations',
-  'Creator systems and audience infrastructure',
-  'Personal digital strategy and literacy',
-  'Information security and post-quantum readiness',
-  'Bespoke systems engineering',
-  'An inquiry beyond these domains'
+  'Brand and marketing',
+  'Creative Link: find creators for my brand',
+  'Creative Link: join as a creator',
+  'Business systems, integrations and AI',
+  'Security and data protection',
+  'Something else'
 ]
 
 /** Run once: installs the calendar trigger and remembers today's state, sending nothing. */

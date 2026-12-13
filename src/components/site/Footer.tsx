@@ -7,10 +7,10 @@
 import { MailIcon } from 'lucide-react'
 
 const SITE = [
+  { label: 'Creative', href: '#creative' },
   { label: 'Your stack', href: '#stack' },
   { label: 'AI models', href: '#models' },
-  { label: 'Why now', href: '#why' },
-  { label: 'Security', href: '#safe' }
+  { label: 'Why now', href: '#why' }
 ]
 
 export default function Footer() {

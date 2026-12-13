@@ -609,3 +609,6 @@ body { background: #fff; }
   .la-foot-rail { display: grid; grid-template-columns: 1fr 1fr; border-radius: 18px; }
   .la-foot-rail a { justify-content: center; border-radius: 14px; }
 }
+
+/* Phones: the hero's longer top label breaks into two balanced lines inside its pill instead of running off the screen */
+@media (max-width: 480px) { .cv-eyebrow { max-width: calc(100vw - 32px); border-radius: 18px !important; font-size: 12.5px !important; line-height: 1.35; text-align: center; text-wrap: balance; } }

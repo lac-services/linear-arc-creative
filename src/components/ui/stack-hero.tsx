@@ -810,10 +810,10 @@ const SyntraDepthBackdrop = (props: SVGProps< SVGSVGElement>) => {
 // The dials: everything a designer is likely to tune lives here, in plain units.
 
 const COPY = {
-  eyebrow: 'Your personal stack',
-  headline: ['We build your', 'personal stack,', 'layer by'],
+  eyebrow: 'For entrepreneurs and small businesses',
+  headline: ['We build your', 'business stack,', 'layer by'],
   accentWord: 'layer.',
-  body: 'Your data, your context, built on an integrated autonomy layer that thinks, and acts proactively; a system you understand and own.',
+  body: 'Your data and know-how, the right AI, and automations that take the busywork off your plate, all connected to the tools you already use. One system you understand and own.',
   primaryCta: 'Schedule a chat',
   secondaryCta: ''
 }

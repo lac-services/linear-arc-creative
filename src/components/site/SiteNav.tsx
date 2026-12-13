@@ -7,7 +7,7 @@ import {
   LayersIcon,
   MailIcon,
   MenuIcon,
-  ShieldCheckIcon,
+  PaletteIcon,
   SparklesIcon,
   TrendingUpIcon,
   XIcon
@@ -22,17 +22,17 @@ export const CTA = { label: 'Schedule a chat', href: '#contact' }
 
 // The phone menu: each section with its own icon and line, so the menu reads like a map of the page
 const MEGA = [
+  { href: '#creative', label: 'Creative', line: 'Brand, Creative Link and your creative crew.', Icon: PaletteIcon },
   { href: '#stack', label: 'Your stack', line: 'Five layers, one system you own.', Icon: LayersIcon },
   { href: '#models', label: 'AI models', line: 'Every major AI model, on call for you.', Icon: SparklesIcon },
-  { href: '#why', label: 'Why now', line: 'Too much tech, thrown at you all at once.', Icon: TrendingUpIcon },
-  { href: '#safe', label: 'Security', line: 'Secure today, and for what’s next.', Icon: ShieldCheckIcon }
+  { href: '#why', label: 'Why now', line: 'Too much tech, thrown at you all at once.', Icon: TrendingUpIcon }
 ]
 
 const LINKS = [
+  { label: 'Creative', href: '#creative' },
   { label: 'Your stack', href: '#stack' },
   { label: 'AI models', href: '#models' },
-  { label: 'Why now', href: '#why' },
-  { label: 'Security', href: '#safe' }
+  { label: 'Why now', href: '#why' }
 ]
 
 const Mark = () => (

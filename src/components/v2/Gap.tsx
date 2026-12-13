@@ -41,7 +41,7 @@ export default function Gap() {
         <header className='v2-head'>
           <h2 id='v2-gap-title'>Too much tech, thrown at you all at once.</h2>
           <p>
-            New AI tools land every week. Most people are trying them; very few are getting real results. You’re not behind, and
+            New AI tools and platforms land every week. Brands, creators and small businesses are all trying them; very few are getting real results. You’re not behind, and
             you don’t need to learn it all. You need the right few things, set up properly.
           </p>
         </header>
