@@ -351,7 +351,7 @@
 body { background: #fff; }
 .cv-hero, .cv-panel { background: transparent !important; }
 .cv-hero .cv-copy-halo { display: none; }
-.n3-bg { background: radial-gradient(ellipse 50% 40% at 100% 0%, rgb(233 226 255 / 0.5) 0%, rgb(233 226 255 / 0) 70%), rgb(246 244 255 / 0.55) !important; }
+.n3-bg { background: transparent !important; } /* the stack section sits straight on the page, like the section above it */
 .la-sky { background: color-mix(in srgb, var(--sky-bg) 60%, transparent); }
 
 @media (max-width: 1023px) { .cv-hero .cv-floats { margin-top: 40px; gap: 22px 28px; padding-bottom: 8px; } }
