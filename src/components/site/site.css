@@ -613,19 +613,19 @@ body { background: #fff; }
 /* Phones: the hero's longer top label breaks into two balanced lines inside its pill instead of running off the screen */
 @media (max-width: 480px) { .cv-eyebrow { max-width: calc(100vw - 32px); border-radius: 18px !important; font-size: 12.5px !important; line-height: 1.35; text-align: center; text-wrap: balance; } }
 
-/* Tablets (720–1023px): the card stack sits beside the top of the headline (as on desktop), the 66% card left of the
+/* Tablets (720–1023px): the card stack sits on the right between the arrow button and the seal, the 66% card left of the
    line under the headline and the seal right of it, instead of piling up under the button */
 @media (min-width: 720px) and (max-width: 1023.98px) {
   .cv-floats { position: absolute; inset: 0; z-index: 20; display: block; margin: 0; padding: 0; pointer-events: none; }
   .cv-floats > .cv-float { position: absolute; pointer-events: auto; }
   .cv-floats > .cv-float:has(.cv-stats-card) { right: calc(50% + 200px); top: 268px; width: max-content; scale: var(--cv-tab-scale, 1); transform-origin: right center; }
-  .cv-floats > .cv-float:has(.cv-cert-wrap) { left: calc(50% + 238px); top: -14px; scale: var(--cv-tab-scale, 1); transform-origin: left center; }
+  .cv-floats > .cv-float:has(.cv-cert-wrap) { left: calc(50% + 178px); top: 108px; scale: var(--cv-tab-scale, 1); transform-origin: left center; }
   .cv-floats > .cv-badge { display: block; position: absolute; left: calc(50% + 214px); top: 262px; scale: .75; transform-origin: left top; pointer-events: auto; }
 }
 /* Side cards shrink a little on narrower tablets so they stay on screen */
-@media (min-width: 720px) and (max-width: 819.98px) { .cv-floats { --cv-tab-scale: .64; } }
-@media (min-width: 820px) and (max-width: 919.98px) { .cv-floats { --cv-tab-scale: .72; } .cv-floats > .cv-float:has(.cv-cert-wrap) { left: calc(50% + 250px); } }
-@media (min-width: 920px) and (max-width: 1023.98px) { .cv-floats { --cv-tab-scale: .9; } }
+@media (min-width: 720px) and (max-width: 819.98px) { .cv-floats { --cv-tab-scale: .6; } }
+@media (min-width: 820px) and (max-width: 919.98px) { .cv-floats { --cv-tab-scale: .66; } }
+@media (min-width: 920px) and (max-width: 1023.98px) { .cv-floats { --cv-tab-scale: .8; } }
 
 /* Every screen: the hero's Schedule a chat button sits below the trust strip (Abhi, 13 Dec 2026) */
 .cv-actions-top { display: none !important; }
