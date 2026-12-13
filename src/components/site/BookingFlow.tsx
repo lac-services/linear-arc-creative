@@ -31,12 +31,12 @@ const ADVANCE_MS = 420
 const TZ = 'America/Los_Angeles'
 
 const NEEDS = [
-  { name: 'Applied intelligence for enterprise operations', sub: 'AI inside the way your business runs', Icon: CpuIcon },
-  { name: 'Creator systems and audience infrastructure', sub: 'The tools behind your content and community', Icon: ClapperboardIcon },
-  { name: 'Personal digital strategy and literacy', sub: 'Your own accounts, devices and AI, sorted', Icon: CompassIcon },
-  { name: 'Information security and post-quantum readiness', sub: 'Protect what matters, now and after quantum', Icon: ShieldCheckIcon },
-  { name: 'Bespoke systems engineering', sub: 'Something built to fit how you work', Icon: BoxesIcon },
-  { name: 'An inquiry beyond these domains', sub: 'Tell us what’s on your mind', Icon: TelescopeIcon }
+  { name: 'Brand and marketing', sub: 'Your look, website, content and campaigns', Icon: ClapperboardIcon },
+  { name: 'Creator Match: find creators for my brand', sub: 'A hand-picked shortlist that fits your audience', Icon: CompassIcon },
+  { name: 'Creator Match: join as a creator', sub: 'Get matched with brands that fit you', Icon: TelescopeIcon },
+  { name: 'Business systems, integrations and AI', sub: 'Your tools connected, AI on call, busywork automated', Icon: CpuIcon },
+  { name: 'Security and data protection', sub: 'Accounts, files and brand, protected now and for what’s next', Icon: ShieldCheckIcon },
+  { name: 'Something else', sub: 'Something built to fit how you work, or anything on your mind', Icon: BoxesIcon }
 ]
 
 // Weekly call windows in Pacific time: day (1 = Monday), start and end as minutes after midnight
@@ -70,9 +70,9 @@ const STEPS = [
 ]
 
 const AGENDA = [
-  { m: '0–10 min', t: 'Where you are', d: 'The tools, accounts and data you rely on today.' },
-  { m: '10–20 min', t: 'What’s worth doing first', d: 'Where AI would actually save you time, and what needs securing.' },
-  { m: '20–30 min', t: 'What it would take', d: 'A short, plain-English plan for what to switch on and secure.' }
+  { m: '0–10 min', t: 'Where you are', d: 'Your brand, audience or business, and what you rely on today.' },
+  { m: '10–20 min', t: 'What’s worth doing first', d: 'The creators, content or systems that would make the biggest difference.' },
+  { m: '20–30 min', t: 'What it would take', d: 'A short, plain-English plan and what it would take.' }
 ]
 
 const hm = (mins: number) => {

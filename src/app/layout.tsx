@@ -7,16 +7,16 @@ const orbitron = Orbitron({ variable: '--font-orbitron', subsets: ['latin'], wei
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://lineararccreative.com'),
-  title: 'Linear Arc Creative: Engineering what comes next',
+  title: 'Linear Arc Creative: Brands, creators and the systems behind them',
   description:
-    'Linear Arc Creative is an applied intelligence and advanced systems studio in Los Angeles. We set up AI, build software and keep it secure for small businesses, creators and individuals.',
+    'A Los Angeles studio for brands, creators and small businesses: brand and marketing, Creator Match for brands and creators, and the AI and systems that help you get ahead.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: 'Linear Arc Creative',
     url: 'https://lineararccreative.com/',
-    title: 'Linear Arc Creative: Engineering what comes next',
-    description: 'AI, software and security for small businesses, creators and individuals. Built in Los Angeles.',
+    title: 'Linear Arc Creative: Brands, creators and the systems behind them',
+    description: 'Brand and marketing, Creator Match, and AI and systems for small businesses. Built in Los Angeles.',
     images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Linear Arc Creative: Engineering what comes next.' }]
   },
   twitter: { card: 'summary_large_image', images: ['/og.jpg'] }

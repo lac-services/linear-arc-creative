@@ -19,12 +19,12 @@ const GF = 'https://docs.google.com/forms/d/e/1FAIpQLScFvUIDUs-N8ShhJdJimUnH40N0
 // The form's "Project type" question predates these options, so each is sent as its closest old answer
 // and the exact choice is added to the front of the message
 const TYPES: Record<string, string> = {
-  'Applied intelligence for enterprise operations': 'Technical consulting',
-  'Creator systems and audience infrastructure': 'Social media tooling',
-  'Personal digital strategy and literacy': 'Technical consulting',
-  'Information security and post-quantum readiness': 'Platform integration',
-  'Bespoke systems engineering': 'Custom development',
-  'An inquiry beyond these domains': 'Something else'
+  'Brand and marketing': 'Social media tooling',
+  'Creator Match: find creators for my brand': 'Social media tooling',
+  'Creator Match: join as a creator': 'Something else',
+  'Business systems, integrations and AI': 'Platform integration',
+  'Security and data protection': 'Technical consulting',
+  'Something else': 'Something else'
 }
 
 const SENT_SEAL: Seal = {
@@ -49,7 +49,11 @@ const REQUIRED = [
 const FAQ = [
   {
     q: 'What is a roadmap review?',
-    a: 'A working session where we look at the tools, accounts and data you rely on, then give you a short plan: what to switch on first, where AI will actually save you time, and what needs securing.'
+    a: 'A 30-minute call about where you are and where you want to go: your brand and audience, the creators who would fit, or the tools, accounts and data your business runs on. You leave with a short plan for what to do first.'
+  },
+  {
+    q: 'How does Creator Match work?',
+    a: 'Brands: tell us what you’re launching and who you want to reach. We hand-pick a shortlist of creators who fit, help agree the terms, and can run the campaign so you can see what it delivered. Creators: book a call or send a message to join the talent pool.'
   },
   {
     q: 'Do I need to understand AI first?',
@@ -164,7 +168,7 @@ export function Book() {
             <h2>Review your roadmap.</h2>
             <p className='la-lede'>
               {BOOKING_URL
-                ? 'Pick a time that suits you and tell us a little about what you need. You’ll get a calendar invite with a video link straight away. Not ready to book? Send us a message instead.'
+                ? 'Brand, Creator Match or business systems: pick a time that suits you and tell us a little about what you need. You’ll get a calendar invite with a video link straight away. Not ready to book? Send us a message instead.'
                 : 'Tell us who you are and what’s being thrown at you. We’ll reply within 1 to 2 business days with a time and a clear quote.'}
             </p>
           </div>
