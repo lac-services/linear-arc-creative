@@ -3484,7 +3484,7 @@ const StatusBadge = () => {
 
 /* ---- trust-strip ---- */
 const TrustStrip = () => {
-  const { ENTRANCE, TRUST } = useConfig()
+  const { ENTRANCE, TRUST, LINKS } = useConfig()
 
   return (
     <div className='cv-container relative z-10 flex flex-col items-center pb-6 lg:pb-[max(20px,calc(32*var(--cv-u)))]'>
@@ -3511,6 +3511,13 @@ const TrustStrip = () => {
           </motion.li>
         ))}
       </ul>
+      {/* Phones: the call to action sits under the trust strip, after the cards (Abhi, 13 Dec 2026) */}
+      <div className='cv-actions-bottom justify-center'>
+        <a href={LINKS.explore.href} className='cv-sweep cv-solid h-14 gap-2.5 pr-6 pl-7 text-[15.5px] font-semibold'>
+          <span className='cv-label'>{LINKS.explore.label}</span>
+          <ArrowRightIcon className='cv-sweep-arrow size-[18px]' strokeWidth={2.3} aria-hidden />
+        </a>
+      </div>
     </div>
   )
 }
@@ -3709,7 +3716,7 @@ const HeroCopy = () => {
       <motion.p className='cv-enter cv-subtext text-cv-body max-w-[25.2em] text-pretty' {...fadeUp(ENTRANCE.copy)}>
         {COPY.subtext}
       </motion.p>
-      <div className='cv-actions flex flex-col items-center gap-3 sm:flex-row sm:gap-5'>
+      <div className='cv-actions cv-actions-top flex flex-col items-center gap-3 sm:flex-row sm:gap-5'>
         <motion.a
           href={LINKS.explore.href}
           className='cv-sweep cv-solid cv-enter h-14 gap-2.5 pr-6 pl-7 text-[15.5px] font-semibold sm:h-[58px] sm:pr-[26px] sm:pl-[30px]'
