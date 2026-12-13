@@ -25,7 +25,6 @@
   --color-ring: var(--sc-ring);
 }
 
-.la-crew { border-block: 1px solid var(--line); }
 .la-crew h2 { font-weight: 700; letter-spacing: -0.02em; }
 .la-crew-foot { display: grid; justify-items: center; gap: 10px; }
 .la-crew-cta {
@@ -42,8 +41,9 @@
 .la-osb.osb { background: transparent; padding: 22px 18px 34px; min-height: 0 !important; }
 
 /* The opening of the section under the hero: the two sides in a few lines */
-/* See-through tint like the other sections, so the robot film fixed behind the page shows through */
-.la-crew { background: rgb(246 244 255 / 0.55); }
+/* Fully transparent, no tint or dividing lines: the section sits straight on the page and the robot film behind it */
+.la-crew { background: transparent; }
+.la-crew [data-slot='team-lanyard-rail'] > .\-z-10:first-child { display: none; } /* the rail's soft grey glow */
 .la-crew [data-slot='team-lanyard-rail'] { background: transparent; }
 .la-crew-intro { max-width: 46rem; margin: 0 auto; padding: clamp(40px, 6vw, 72px) 20px 0; text-align: center; }
 .la-crew-eyebrow { margin: 0 0 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--v3); }
