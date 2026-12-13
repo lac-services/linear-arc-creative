@@ -32,8 +32,8 @@ const TZ = 'America/Los_Angeles'
 
 const NEEDS = [
   { name: 'Brand and marketing', sub: 'Your look, website, content and campaigns', Icon: ClapperboardIcon },
-  { name: 'Creator Match: find creators for my brand', sub: 'A hand-picked shortlist that fits your audience', Icon: CompassIcon },
-  { name: 'Creator Match: join as a creator', sub: 'Get matched with brands that fit you', Icon: TelescopeIcon },
+  { name: 'Creative Link: find creators for my brand', sub: 'A hand-picked shortlist that fits your audience', Icon: CompassIcon },
+  { name: 'Creative Link: join as a creator', sub: 'Get matched with brands that fit you', Icon: TelescopeIcon },
   { name: 'Business systems, integrations and AI', sub: 'Your tools connected, AI on call, busywork automated', Icon: CpuIcon },
   { name: 'Security and data protection', sub: 'Accounts, files and brand, protected now and for what’s next', Icon: ShieldCheckIcon },
   { name: 'Something else', sub: 'Something built to fit how you work, or anything on your mind', Icon: BoxesIcon }
@@ -72,7 +72,7 @@ const STEPS = [
 const AGENDA = [
   { m: '0–10 min', t: 'Where you are', d: 'Your brand, audience or business, and what you rely on today.' },
   { m: '10–20 min', t: 'What’s worth doing first', d: 'The creators, content or systems that would make the biggest difference.' },
-  { m: '20–30 min', t: 'What it would take', d: 'A short, plain-English plan and what it would take.' }
+  { m: '20–30 min', t: 'What it would take', d: 'A short, plain-English plan you can act on straight away.' }
 ]
 
 const hm = (mins: number) => {
@@ -400,10 +400,10 @@ function BookingFlow({ open, onClose, sched }: { open: boolean; onClose: () => v
               </ol>
               <ul className='bk-facts'>
                 <li>
-                  <MailIcon aria-hidden /> The Meet link arrives by email as soon as you book
+                  <MailIcon aria-hidden /> Meet link by email
                 </li>
                 <li>
-                  <BellIcon aria-hidden /> A reminder the day before
+                  <BellIcon aria-hidden /> Reminder the day before
                 </li>
               </ul>
               <p className='bk-pick-hint'>Tap a time to choose it</p>
@@ -423,7 +423,7 @@ function BookingFlow({ open, onClose, sched }: { open: boolean; onClose: () => v
                 {need && (
                   <button type='button' className={`bk-copy ${copied ? 'ok' : ''}`} onClick={copy}>
                     {copied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
-                    {copied ? 'Copied. Paste it into the booking form' : 'Copy your area for the booking form'}
+                    {copied ? 'Copied. Paste it in the form' : 'Copy your topic for the form'}
                   </button>
                 )}
               </div>

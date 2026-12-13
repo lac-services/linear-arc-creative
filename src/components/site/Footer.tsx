@@ -7,10 +7,10 @@
 import { MailIcon } from 'lucide-react'
 
 const SITE = [
+  { label: 'Creative', href: '#creative' },
   { label: 'Your stack', href: '#stack' },
   { label: 'AI models', href: '#models' },
-  { label: 'Why now', href: '#why' },
-  { label: 'Security', href: '#safe' }
+  { label: 'Why now', href: '#why' }
 ]
 
 export default function Footer() {
@@ -57,6 +57,11 @@ export default function Footer() {
           <details className='la-notes' id='notes'>
             <summary>Notes</summary>
             <ol>
+              <li>
+                By “digital consciousness” we mean the connected version of you or your business: your accounts, data,
+                tools and AI assistants working together, set up properly and protected. It’s a way of describing that,
+                not a claim that AI is conscious.
+              </li>
               <li>Examples marked “sample” or “illustrative” show the kind of work we do. They are not client results.</li>
             </ol>
           </details>

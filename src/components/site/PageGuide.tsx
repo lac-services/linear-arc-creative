@@ -10,10 +10,10 @@ import { ArrowUpIcon, ListIcon, XIcon } from 'lucide-react'
  * ------------------------------------------------------------------------------------------------------------- */
 
 const SECTIONS = [
+  { id: 'creative', label: 'Creative' },
   { id: 'stack', label: 'Your stack' },
   { id: 'models', label: 'Every AI model, on call' },
   { id: 'why', label: 'Why now' },
-  { id: 'safe', label: 'Security' },
   { id: 'contact', label: 'Schedule a chat' }
 ]
 

@@ -4,23 +4,39 @@ import Provably from '@/components/ui/provably'
 import type { ProvablyCredential } from '@/components/ui/provably'
 import { CTA } from './SiteNav'
 
-// Sample setups, one per kind of help we give: the creative side first, then business systems. Illustrations, not client work.
+// Sample setups, one per kind of help we give. Illustrations, not client work.
 const CREDENTIALS: ProvablyCredential[] = [
   {
-    title: 'Creator Match',
-    recipient: 'Brands + creators',
+    title: 'Forward-deployed engineers',
+    recipient: 'Your tools + your team',
+    before: 'Software bought, never properly set up',
+    accent: '#2563EB',
+    icon: 'network',
+    skills: ['In your team', 'Systems connected', 'AI on your own data', 'Documented handover']
+  },
+  {
+    title: 'Forward-deployed creatives',
+    recipient: 'Your brand + your team',
+    before: 'Briefs lost between agencies and freelancers',
+    accent: '#D9466F',
+    icon: 'signature',
+    skills: ['In your team', 'Brand and content', 'Creator campaigns', 'Results you can see']
+  },
+  {
+    title: 'Creative Link for brands',
+    recipient: 'Your brand + creators',
     before: 'Guessing which creators fit, chasing DMs',
     accent: '#D9466F',
     icon: 'network',
     skills: ['Brief and audience fit', 'Hand-picked shortlist', 'Terms and disclosure', 'Campaign results']
   },
   {
-    title: 'Brand and website',
-    recipient: 'Your site and shop',
-    before: 'A site that doesn’t sound or sell like you',
-    accent: '#6D28D9',
-    icon: 'globe',
-    skills: ['Brand voice and look', 'Website or shop', 'Bookings and sign-ups', 'Found on search']
+    title: 'Creative Link for creators',
+    recipient: 'Your channels + brands',
+    before: 'Waiting for the right brand to find you',
+    accent: '#7C3AED',
+    icon: 'signature',
+    skills: ['Creator profile', 'Rates and media kit', 'Brand matches', 'Clear agreements']
   },
   {
     title: 'Content system',
@@ -34,7 +50,7 @@ const CREDENTIALS: ProvablyCredential[] = [
     title: 'AI on your own documents',
     recipient: 'Claude + Google Drive',
     before: 'Answers buried in folders and old emails',
-    accent: '#0E7490',
+    accent: '#6D28D9',
     icon: 'globe',
     skills: ['Private AI assistant', 'Your files, your voice', 'Access controls', 'Team training']
   },
@@ -62,6 +78,30 @@ const CREDENTIALS: ProvablyCredential[] = [
     icon: 'migrate',
     skills: ['Data inventory', 'Mapped and verified transfer', 'Parallel run', 'Clean cutover']
   },
+  {
+    title: 'Encryption by default',
+    recipient: 'Drive, mail and devices',
+    before: 'Sensitive files readable by anyone holding them',
+    accent: '#7C3AED',
+    icon: 'lock',
+    skills: ['Encryption at rest', 'Encrypted transport', 'Key custody plan', 'Post-quantum readiness']
+  },
+  {
+    title: 'Security posture review',
+    recipient: 'Accounts, devices and access',
+    before: 'Unknown exposure, unreviewed permissions',
+    accent: '#0E7490',
+    icon: 'shield',
+    skills: ['Threat model', 'Least-privilege access', 'Audit logging', 'Incident playbook']
+  },
+  {
+    title: 'Data sovereignty',
+    recipient: 'Your accounts, your keys',
+    before: 'Your data held on terms you never read',
+    accent: '#B45309',
+    icon: 'key',
+    skills: ['Ownership audit', 'Full data export', 'Retention policy', 'Vendor exit plan']
+  }
 ]
 
 export default function Hero() {
@@ -69,18 +109,18 @@ export default function Hero() {
     <Provably
       hideNav
       copy={{
-        eyebrow: 'Creative studio · Creator Match · Business systems',
-        lines: ['Your brand and business,', 'switched'],
+        eyebrow: 'Contextual Intelligence, Creative Marketing & Secured Systems',
+        lines: ['Your digital consciousness,', 'switched'],
         lastWord: 'on.',
         subtext:
-          'For brands and creators: brand, marketing and Creator Match, where brands meet the right creators. For entrepreneurs and small businesses: the AI, integrations and systems that help you get ahead.'
+          'We help entrepreneurs, brands and businesses navigate emerging technology, build creative assets, engineer intelligent systems, secure digital platforms, and evolve for the Quantum Leap.¹'
       }}
       links={{
         explore: CTA,
         howItWorks: { label: '', href: '#' }
       }}
       toggle={{
-        label: 'Switch it on',
+        label: 'Switch your AI on',
         hint: { pointer: 'Switch it on', touch: 'Tap to switch on' }
       }}
       stats={{
@@ -118,7 +158,7 @@ export default function Hero() {
         hint: 'Inspect seal',
         back: {
           title: 'Set up and secured',
-          text: 'Every project is documented, handed over, secured and yours to keep.',
+          text: 'Every setup is documented, handed over and secured to current and post-quantum standards.',
           action: 'Back'
         }
       }}

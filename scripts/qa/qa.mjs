@@ -249,7 +249,7 @@ for (const [eng, bt] of [['chromium', chromium], ['webkit', webkit]].filter(e =>
     const tag = `${eng} ${w}`
     const p = await page(b, { w, h, mobile })
     if (!mobile) {
-      for (const id of ['stack', 'models', 'why', 'safe']) {
+      for (const id of ['creative', 'stack', 'models', 'why']) {
         await p.click(`.la-nav-links a[href="#${id}"]`); await p.waitForTimeout(300); await settle(p)
         const top = await p.evaluate(i => document.getElementById(i).getBoundingClientRect().top, id)
         ok(tag, 'nav', `menu ${id} lands under the header`, top > 40 && top < 140, `top=${Math.round(top)}`)
@@ -269,7 +269,7 @@ for (const [eng, bt] of [['chromium', chromium], ['webkit', webkit]].filter(e =>
       ok(tag, 'nav', 'phone menu Schedule a chat opens booking', await dlgOpen(p))
       await closeDlg(p)
       ok(tag, 'nav', 'header shows the name on phones', await p.evaluate(() => document.querySelector('.la-nav-brand .la-word').getBoundingClientRect().width > 60))
-      for (const id of ['stack', 'models', 'why', 'safe']) {
+      for (const id of ['creative', 'stack', 'models', 'why']) {
         await p.click('.la-nav-menu'); await p.waitForTimeout(250)
         await p.click(`#la-mobile-menu a[href="#${id}"]`); await p.waitForTimeout(300); await settle(p)
         const top = await p.evaluate(i => document.getElementById(i).getBoundingClientRect().top, id)
@@ -280,7 +280,7 @@ for (const [eng, bt] of [['chromium', chromium], ['webkit', webkit]].filter(e =>
     const hdr = await p.evaluate(() => document.querySelector('.la-pod').getBoundingClientRect().top)
     ok(tag, 'nav', 'header pinned at top while scrolled', hdr >= 0 && hdr < 20)
     // guide: each section
-    for (const id of ['stack', 'models', 'why', 'safe', 'contact']) {
+    for (const id of ['creative', 'stack', 'models', 'why', 'contact']) {
       await p.click('.la-guide-pill'); await p.waitForTimeout(300)
       await p.click(`.la-guide-sheet a[href="#${id}"]`); await p.waitForTimeout(300); await settle(p)
       const top = await p.evaluate(i => document.getElementById(i).getBoundingClientRect().top, id)
