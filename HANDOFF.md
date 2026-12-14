@@ -1,6 +1,6 @@
 # Linear Arc hand-off
 
-Where the work stopped, what is live and what is waiting. The **Linear Arc map** (https://claude.ai/artifact/FF1KhtgZqyuhVsSmEamPM4: Map, Needs you, Work, Records) shows the same at a glance; its source is `docs/map/index.html`, republished to that artifact. Read this first in every session, then `git log --oneline -15` and `gh pr list`. When the owner says **"LINEAR ARC HANDOFF"**, or usage runs low, update this file (checklist at the bottom) and report anything not done or not verified. It covers Linear Arc only; LAC and other projects keep their own hand-offs.
+Where the work stopped, what is live and what is waiting. The **Linear Arc Platform** map (https://claude.ai/artifact/FF1KhtgZqyuhVsSmEamPM4: Map, Needs you, Work, Records) shows the same at a glance; its source is `docs/map/index.html`, republished to that artifact. Read this first in every session, then `git log --oneline -15` and `gh pr list`. When the owner says **"LINEAR ARC HANDOFF"**, or usage runs low, update this file (checklist at the bottom) and report anything not done or not verified. It covers Linear Arc only; LAC and other projects keep their own hand-offs.
 
 Last updated: 13 Dec 2026, after pull request #3 (`e5ec1e3`).
 
