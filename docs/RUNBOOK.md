@@ -15,7 +15,7 @@ Watch it at https://github.com/lac-services/linear-arc-creative/actions.
 
 ## Domain and DNS
 
-- Registrar and DNS: BigScoots (eNom name servers). Domain registered until 2027-06-30, auto-renew on, registrar lock on.
+- Registrar: BigScoots. DNS: Cloudflare (owner's account, zone 0a4d587cdad3c44d55333ffe64f49a69; name servers ajay and athena.ns.cloudflare.com, checked 13 Dec 2026). Cloudflare also sets HSTS, Always Use HTTPS, minimum TLS 1.2 and an anti-framing header. Domain registered until 2027-06-30, auto-renew on, registrar lock on.
 - Records that serve the site:
   - `@` A → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 (GitHub Pages)
   - `www` CNAME → `lac-services.github.io.`
@@ -26,10 +26,11 @@ Watch it at https://github.com/lac-services/linear-arc-creative/actions.
 
 ## Booking calendar
 
-- Google Calendar appointment schedule **"Linear Scheduler - Website Leads"** on team@lineararccreative.com.
-- Hours: Mon 11:45–12:30, Tue 12:30–1:00, Wed 12:00–1:00, Thu 11:45–12:30 (Pacific).
-- If the hours change in Google Calendar, change `WINDOWS` in `src/components/site/BookingFlow.tsx` to match, then run QA.
-- The booking page address lives in `src/components/site/booking.ts`.
+- **"Pick a time" is the Linear Arc calendar** (`src/components/site/BookingCalendar.tsx`), backed by the Apps Script **"Linear Arc - Booking API"** on team@ (deployment "Website booking calendar v1", live since 13 Dec 2026; source and rules in `booking-api/`). Its address is in `src/components/site/booking.ts`.
+- Hours: Mon 11:45–12:30, Tue 12:30–1:00, Wed 12:00–1:00, Thu 11:45–12:30 (Pacific). They live in `WINDOWS` in `booking-api/Code.gs` and `OUTSIDE` in `BookingCalendar.tsx` (and `WINDOWS` in `BookingFlow.tsx` for the fallback): change all together, redeploy the script, run QA.
+- To change the script: paste the new `Code.gs` into the project on team@, save, then Deploy › Manage deployments › edit › Version: **New version** (the address stays the same).
+- **Testing books for real**: test with times outside the windows or bad input only.
+- Fallback: build with `NEXT_PUBLIC_BOOKING_API=off` and "Pick a time" uses Google's appointment schedule "Linear Scheduler - Website Leads" again (`BookingFlow.tsx`).
 
 ## Booking confirmation email
 
