@@ -63,7 +63,7 @@ for (const [eng, bt] of [['chromium', chromium], ['webkit', webkit]].filter(e =>
     ok(tag, 'entry', 'opens at step 1', (await stepNow(p)) === 0)
     await closeDlg(p)
     // Header CTA and hero CTA and hero arrow scroll to the booking section
-    for (const sel of ['.la-nav-cta', '.cv-actions a', '.cv-arrow']) {
+    for (const sel of ['.la-nav-cta', '.cv-actions-bottom a', '.cv-arrow']) {
       await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(400)
       if (!(await p.locator(sel).first().isVisible())) { ok(tag, 'entry', `${sel} visible`, false); continue }
       await p.locator(sel).first().click(); await p.waitForTimeout(300); await settle(p)
