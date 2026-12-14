@@ -1,6 +1,6 @@
 # Linear Arc hand-off
 
-Where the work stopped, what is live and what is waiting. Read this first in every session, then `git log --oneline -15` and `gh pr list`. When the owner says **"LINEAR ARC HANDOFF"**, or usage runs low, update this file (checklist at the bottom) and report anything not done or not verified. It covers Linear Arc only; LAC and other projects keep their own hand-offs.
+Where the work stopped, what is live and what is waiting. The **Linear Arc map** (https://claude.ai/artifact/FF1KhtgZqyuhVsSmEamPM4: Map, Needs you, Work, Records) shows the same at a glance; its source is `docs/map/index.html`, republished to that artifact. Read this first in every session, then `git log --oneline -15` and `gh pr list`. When the owner says **"LINEAR ARC HANDOFF"**, or usage runs low, update this file (checklist at the bottom) and report anything not done or not verified. It covers Linear Arc only; LAC and other projects keep their own hand-offs.
 
 Last updated: 13 Dec 2026, after pull request #3 (`e5ec1e3`).
 
@@ -43,7 +43,7 @@ Last updated: 13 Dec 2026, after pull request #3 (`e5ec1e3`).
 
 1. `git status` clean; nothing unpushed; open pull requests listed above or merged.
 2. Live site checked by eye (hero, section under it, booking) and the calendar shows free times.
-3. "Live now" and "Waiting" above brought up to date; date and commit in "Last updated".
+3. "Live now" and "Waiting" above brought up to date; date and commit in "Last updated". The map (`docs/map/index.html`: NEEDS, WORK, records, "Updated" line) matches and is republished to its artifact.
 4. `CHANGELOG.md` and `docs/DECISIONS.md` updated where they apply.
 5. Background servers you started (ports 4173, 4174) stopped, or noted here.
 6. Report: what was done, what wasn't, anything not verified.
