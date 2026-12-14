@@ -1,6 +1,6 @@
 # Working rules for AI assistants
 
-Read [AGENTS.md](AGENTS.md) (Next.js notes), [README.md](README.md) and [docs/](docs/) first.
+Read [HANDOFF.md](HANDOFF.md) (where the work stopped, what is waiting) first, then [AGENTS.md](AGENTS.md) (Next.js notes), [README.md](README.md) and [docs/](docs/). When the owner says **"LINEAR ARC HANDOFF"**, or usage runs low, run the checklist at the end of HANDOFF.md and report anything not done or not verified.
 
 ## The human decides
 

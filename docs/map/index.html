@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Arc Platform</title>
+<meta name="claude:search" content="An operations map for a small creative and business-systems studio's website and tools. A hub-and-spoke board shows each part (website, booking calendar, emails, message form, domain, deploys, accounts) with its status; tabs list the work done and waiting, the questions that need the owner's decision, and the key records. Dark violet project board, like a mission-control or status page. The owner answers each open question in place, and the answers are saved.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#0f0e10);--panel:light-dark(#fffdf9,#18171a);--panel2:light-dark(#f1ecf9,#211e2a);--ink:light-dark(#141317,#f1ede6);--muted:light-dark(#5b5b63,#a9a59d);--line:light-dark(#e3dccf,#2c2a2f);--vi:#8b5cf6;--vi2:light-dark(#6d3fd6,#b9a3ff);--ok:light-dark(#127a52,#5fd0a0);--warn:light-dark(#9a5b00,#f0b04a);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--vi2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.bar{background:#141317;color:#f1ede6;border-bottom:3px solid var(--vi)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-block:12px}
+.brand{font:700 15px/1 Orbitron,sans-serif;letter-spacing:.02em;color:#fff}
+.brand i{font-style:normal;color:#b9a3ff}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+nav a{color:#d9d3c8;text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+nav a:hover{color:#fff}nav a[aria-current=page]{background:#2a272c;color:#fff}
+.n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#8b5cf6;color:#fff;font:700 12px/1 "Plus Jakarta Sans",sans-serif}
+header{padding:clamp(22px,4vw,40px) 0 18px}
+h1{font:800 clamp(30px,4.4vw,46px)/1.05 "Plus Jakarta Sans",sans-serif;margin:0 0 8px;letter-spacing:-.02em}
+.lede{color:var(--muted);max-width:66ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13.5px;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);display:inline-block;flex:none}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
+.page[hidden]{display:none}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:40px}
+.map{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 34px}
+.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.map line{stroke:var(--vi);stroke-width:1.4;opacity:.3}.map line.on{opacity:1;stroke-width:2.4}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--vi2);outline-offset:2px}
+.node{position:relative;z-index:1;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.node:hover{border-color:var(--vi)}
+.node[aria-pressed=true]{border-color:var(--vi);box-shadow:0 0 0 2px var(--vi)}
+.node b{font-weight:700;font-size:16.5px;line-height:1.2;display:flex;align-items:center;gap:8px}
+.node small{font-size:13px;color:var(--muted);line-height:1.35}
+.node.hub{background:#141317;color:#f1ede6;border-color:var(--vi);align-items:center;justify-content:center;text-align:center}
+.node.hub b{font:700 16px/1.2 Orbitron,sans-serif}.node.hub small{color:#bdb7ac}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--vi);border-radius:16px;padding:22px 24px;position:sticky;top:16px}
+.card h2{font:800 26px/1.1 "Plus Jakarta Sans",sans-serif;margin:0 0 4px;letter-spacing:-.01em}
+.card .one{color:var(--muted);margin:0}
+.card dl{margin:14px 0 0;display:grid;grid-template-columns:96px minmax(0,1fr)}
+.card dt,.card dd{padding:10px 0;border-top:1px solid var(--line);margin:0}
+.card dt{font-size:13px;color:var(--muted)}.card dd{font-size:14.5px}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.card li{display:flex;gap:8px;align-items:baseline}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.sum button{font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px}
+.sum button[aria-pressed=true]{border-color:var(--vi);box-shadow:0 0 0 1px var(--vi)}
+.list{display:grid;gap:12px;margin-bottom:40px}
+.tk{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tk h3{font-weight:700;font-size:17.5px;line-height:1.3;margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.st{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.st.done{color:var(--ok);border-color:var(--ok)}.st.wait{color:var(--warn);border-color:var(--warn)}.st.prog{color:var(--vi2);border-color:var(--vi)}
+.tm{font-size:13px;color:var(--muted);margin:4px 0 0}
+.tk p{margin:8px 0 0;font-size:14.5px}
+.rec{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--panel2);font-size:14.5px}
+.rec b{color:var(--vi2)}
+.howto{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 16px;font-size:14.5px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 26px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+thead th{font-size:12.5px;color:var(--muted);font-weight:600}
+tbody td:first-child{font-weight:600;white-space:nowrap}
+h2.sec{font:800 22px/1.2 "Plus Jakarta Sans",sans-serif;margin:8px 0 4px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.pick label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer;font-size:14.5px;background:var(--bg)}
+.pick input{accent-color:#8b5cf6;width:18px;height:18px;margin:0}
+.pick label:has(input:checked){border-color:var(--vi);box-shadow:0 0 0 1px var(--vi)}
+textarea{display:block;width:100%;min-height:64px;margin-top:10px;font:16px/1.45 "Plus Jakarta Sans",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{border-color:var(--vi);outline:none}
+.sv{font-size:13px;color:var(--muted);margin:6px 0 0;min-height:1.4em}.sv.ok{color:var(--ok)}
+.tk.answered{border-color:var(--ok)}
+code{font-size:13px;overflow-wrap:anywhere;background:var(--panel2);padding:1px 5px;border-radius:5px}
+footer{color:var(--muted);font-size:13px;padding:8px 0 36px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.map{grid-template-columns:minmax(0,1fr);gap:10px}.map svg{display:none}.node{min-height:0}.node.hub{order:-1}.card{position:static}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <span class="brand">LINEAR ARC <i>PLATFORM</i></span>
+  <nav aria-label="Map sections">
+    <a href="#map" data-p="map">Map</a>
+    <a href="#needs" data-p="needs">Needs you <span class="n" id="nNeeds"></span></a>
+    <a href="#work" data-p="work">Work</a>
+    <a href="#records" data-p="records">Records</a>
+  </nav>
+</div></div>
+
+<main class="wrap">
+<header>
+  <h1>Linear Arc Creative, at a glance</h1>
+  <p class="lede">Everything behind lineararccreative.com: what is live, what is waiting for you, and where each record lives. Claude updates this page at every Linear Arc hand-off; HANDOFF.md in the repo says the same in words.</p>
+  <div class="meta">
+    <span><span class="dot ok"></span>Site live</span>
+    <span><span class="dot ok"></span>Booking calendar live</span>
+    <span><span class="dot warn"></span><span id="mWait"></span></span>
+    <span>Updated 13 Dec 2026 · commit e5ec1e3</span>
+  </div>
+</header>
+
+<section class="page" id="p-map">
+  <div class="stage">
+    <div class="map" id="map"><svg id="lines" aria-hidden="true"></svg></div>
+    <article class="card" id="card" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="page" id="p-needs" hidden>
+  <p class="howto">Questions only you can decide, with Claude's recommendation first. Pick an answer and add a note if you like: it saves by itself, and Claude reads your answers at the start of the next session (or say "check the map"). Answered questions move to Work at the next hand-off.</p>
+  <p class="sv" id="dbState">Connecting so your answers save…</p>
+  <div class="list" id="needs"></div>
+</section>
+
+<section class="page" id="p-work" hidden>
+  <div class="sum" id="wsum" role="group" aria-label="Filter work"></div>
+  <div class="list" id="work"></div>
+</section>
+
+<section class="page" id="p-records" hidden>
+  <h2 class="sec">Places and accounts</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>What</th><th>Where</th><th>Notes</th></tr></thead><tbody id="places"></tbody></table></div>
+  <h2 class="sec">Decisions</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Decision</th><th>Why</th></tr></thead><tbody id="decisions"></tbody></table></div>
+  <h2 class="sec">Releases</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Release</th><th>Checked</th></tr></thead><tbody id="releases"></tbody></table></div>
+</section>
+</main>
+<footer class="wrap">Linear Arc Creative · Los Angeles. No passwords, keys or card numbers are kept here.</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=(t,u)=>`<a href="${u}">${esc(t)}</a>`;
+
+/* Map: hub in the middle, eight parts around it (grid order, hub at index 4) */
+const NODES=[
+ {id:'site',t:'Website',s:'ok',one:'lineararccreative.com: Next.js static site on GitHub Pages.',
+  where:L('lineararccreative.com','https://lineararccreative.com')+' · repo '+L('lac-services/linear-arc-creative','https://github.com/lac-services/linear-arc-creative'),
+  live:['Hero (robot film) with the new label, line and card stack','Section under the hero: two sides, AI crew rail','Booking section with "Who is this for?"'],
+  open:['Hero heading: new wording not given yet','React error #418 warning (harmless so far)']},
+ {id:'book',t:'Booking calendar',s:'ok',one:'"Pick a time": the Linear Arc calendar, booking 30-minute Meet calls on team@.',
+  where:'Apps Script "Linear Arc - Booking API" on team@ · <code>booking-api/</code> · <code>BookingCalendar.tsx</code>',
+  live:['Mon 11:45–12:30, Tue 12:30–1:00, Wed 12:00–1:00, Thu 11:45–12:30 PT','4 hours notice, 6 weeks ahead','1 booking per email per 6 h, 12 a day'],
+  open:['Human check (Turnstile) not added']},
+ {id:'mail',t:'Confirmation email',s:'warn',one:'Branded "You\'re booked" email to each guest.',
+  where:'Apps Script "Linear Arc - Booking confirmation email" on team@ · <code>email/</code>',
+  live:['Sends once per booking, never for past or cancelled calls'],
+  open:['New topic list in the repo not pasted into the script yet']},
+ {id:'form',t:'Message form',s:'ok',one:'"Send a message" posts to a Google Form on team@.',
+  where:'Google Form "Linear Arc Creative Intake" · <code>Sections.tsx</code>',
+  live:['Styled in the booking card\'s violet glass'],open:[]},
+ {id:'hub',t:'Linear Arc Creative',hub:1,one:'Forward-deployed engineers for businesses, forward-deployed creatives for brands.',
+  where:'Owner: Abhi · team@lineararccreative.com',
+  live:['Creative: brand, marketing, Creative Link (brands meet creators)','Business systems: AI, integrations, automations for entrepreneurs and small businesses'],
+  open:['Never "Creator Match": the name is Creative Link']},
+ {id:'cf',t:'Domain and Cloudflare',s:'ok',one:'DNS on Cloudflare (owner\'s account); registrar BigScoots.',
+  where:L('Cloudflare dashboard','https://dash.cloudflare.com')+' · zone 0a4d587c…9a69',
+  live:['HSTS 6 months, Always Use HTTPS, TLS 1.2 minimum','Anti-framing header rule'],
+  open:['Visitor statistics beacon blocked by the site\'s security policy','Email records (MX, SPF, DKIM, DMARC): never touched without a separate yes']},
+ {id:'gh',t:'Deploys and checks',s:'ok',one:'Merge to main publishes in about a minute.',
+  where:L('Actions','https://github.com/lac-services/linear-arc-creative/actions')+' · <code>npm run check</code> · <code>scripts/qa</code>',
+  live:['Checks: build, CodeQL ×2','Last QA: 419 passed, 0 failed (Chromium)'],
+  open:['Hand-off pull request #4 waiting for your yes']},
+ {id:'google',t:'Google Workspace',s:'ok',one:'team@lineararccreative.com holds the calendar, scripts, form and inbox.',
+  where:L('Apps Script projects','https://script.google.com/home'),
+  live:['Every Google permission screen is approved by you'],
+  open:['team@ inbox needs watching: bookings and messages go there only']},
+ {id:'link',t:'Creative Link',s:'',one:'Brands matched with the right creators; creators join a talent pool.',
+  where:'On the site today: copy, FAQ and booking topics',
+  live:['"Find creators with Creative Link" button and booking topics for brands and creators'],
+  open:['No sign-up or matching tool yet: plan it with you first']}
+];
+
+const NEEDS=[
+ {id:'merge-handoff',n:1,t:'Merge the hand-off',q:'Add HANDOFF.md and the updated runbook to the repo (pull request #4, documents only; the site does not change)?',rec:'Yes. Then "LINEAR ARC HANDOFF" works in every session.',link:'https://github.com/lac-services/linear-arc-creative/pull/4'},
+ {id:'email-topics',n:2,t:'Booking email topics',q:'Paste the new topic list into the "Linear Arc - Booking confirmation email" script on team@?',rec:'Yes, Claude can do it in Chrome in a few minutes; you approve nothing new.'},
+ {id:'stats',n:3,opts:['Allow them','Turn them off','Later'],t:'Visitor statistics',q:'Cloudflare\'s visitor statistics have never worked because the site\'s security policy blocks them. Allow them, or turn the feature off?',rec:'Allow them: a one-line change, free, no cookies.'},
+ {id:'turnstile',n:4,opts:['Add it now','Later, as recommended','No'],t:'Human check on bookings',q:'Add Cloudflare Turnstile (free) to the booking calendar? You create the two keys; Claude never sees the secret one.',rec:'Later. The 12-a-day cap is enough while traffic is small.'},
+ {id:'hero-heading',n:5,opts:['Keep it for now','I\'ll write the words in the note'],t:'Hero heading',q:'You asked for a "main hero heading update". What should the heading say? It is "Your digital consciousness, switched on." today.',rec:'Keep it until you have the words; Claude changes only what you write.'}
+];
+
+const WORK=[
+ {t:'Hand-off: HANDOFF.md, runbook, CLAUDE.md pointer',s:'prog',d:'13 Dec',w:'Pull request #4 open; merge needs your yes.'},
+ {t:'Linear Arc calendar live on "Pick a time"',s:'done',d:'13 Dec',w:'Script on team@, pull request #3. One test booking made by mistake and deleted with your yes.'},
+ {t:'Hero on every screen: button under the logos, tablet card stack between arrow and seal',s:'done',d:'13 Dec',w:'Pull request #2. Checked every 10px from 640 to 1440 on the live site.'},
+ {t:'Transparent sections under the hero',s:'done',d:'13 Dec',w:'Robot shows through; tighter gap under the hero.'},
+ {t:'Two-sided positioning, Creative Link, AI crew rail, booking guide',s:'done',d:'13 Dec',w:'Pull request #1. Security/quantum section removed.'},
+ {t:'Cloudflare hardening',s:'done',d:'13 Dec',w:'HSTS, Always Use HTTPS, TLS 1.2, anti-framing. Checked with curl on the live site.'},
+ {t:'Deep code review: six findings fixed',s:'done',d:'13 Dec',w:'Spam and slot filling, invite phishing, busy-calendar exposure, double booking, failed availability, autoplay and accessibility.'},
+ {t:'Booking email topics into the confirmation script',s:'wait',d:'',w:'Needs you, question 2.'},
+ {t:'Cloudflare visitor statistics',s:'wait',d:'',w:'Needs you, question 3.'},
+ {t:'Turnstile on bookings',s:'wait',d:'',w:'Needs you, question 4.'},
+ {t:'React error #418 on the live page',s:'wait',d:'',w:'Not investigated; no visible effect.'},
+ {t:'Copy bookings to teamla@losangelescricket.org',s:'drop',d:'13 Dec',w:'Dropped: too much work for now. A Gmail forward on team@ is the simple route if needed.'}
+];
+
+const PLACES=[
+ ['Website',L('lineararccreative.com','https://lineararccreative.com'),'GitHub Pages behind Cloudflare'],
+ ['Code',L('lac-services/linear-arc-creative','https://github.com/lac-services/linear-arc-creative'),'Hand-off: HANDOFF.md · how-to: docs/RUNBOOK.md'],
+ ['Booking script','Apps Script "Linear Arc - Booking API" (team@)','Deployment "Website booking calendar v1"; change with Deploy › Manage deployments › New version'],
+ ['Confirmation email','Apps Script "Linear Arc - Booking confirmation email" (team@)','Source in email/'],
+ ['Message form','Google Form "Linear Arc Creative Intake" (team@)','Field ids in Sections.tsx'],
+ ['Fallback booking page','Google appointment schedule "Linear Scheduler - Website Leads"','Used only if the calendar is switched off'],
+ ['Domain','Registrar BigScoots · DNS Cloudflare','Name servers ajay and athena.ns.cloudflare.com'],
+ ['Inbox','team@lineararccreative.com','Bookings and messages arrive here only']
+];
+const DECISIONS=[
+ ['13 Dec 2026','Two sides: Creative (with Creative Link) and Business systems','Brands, creators and small businesses each find their path'],
+ ['13 Dec 2026','"Forward-deployed engineers for businesses, forward-deployed creatives for brands"','The owner\'s framing for all copy'],
+ ['13 Dec 2026','Name: Creative Link, never "Creator Match"','Owner\'s choice'],
+ ['13 Dec 2026','Hero, robot film and their words stay; the owner edits the hero\'s words','New material goes under the hero'],
+ ['13 Dec 2026','AI crew rail shows AI products, not people from AI companies','No implied endorsement'],
+ ['13 Dec 2026','Security/quantum section off the page','Not needed for the new positioning'],
+ ['13 Dec 2026','Own booking calendar replaces Google\'s page','On-brand; Google\'s page stays as fallback'],
+ ['13 Dec 2026','No copy of bookings to teamla@','Too much work for now']
+];
+const RELEASES=[
+ ['13 Dec 2026','#1 Two sides, crew rail, booking guide, review fixes','QA 419/0, checks green'],
+ ['13 Dec 2026','#2 Transparent sections, hero layout on every screen','Live width check 640–1440'],
+ ['13 Dec 2026','#3 Linear Arc calendar live','Live calendar shows team@\'s free times']
+];
+
+/* Map */
+const map=document.getElementById('map'),card=document.getElementById('card'),svg=document.getElementById('lines');
+map.insertAdjacentHTML('beforeend',NODES.map(n=>`<button class="node${n.hub?' hub':''}" id="n-${n.id}" data-id="${n.id}" aria-pressed="false"><b>${n.hub?'':`<span class="dot ${n.s}"></span>`}${esc(n.t)}</b><small>${esc(n.one)}</small></button>`).join(''));
+let cur='hub';
+function show(id){
+  cur=id;const n=NODES.find(x=>x.id===id);
+  for(const b of map.querySelectorAll('.node'))b.setAttribute('aria-pressed',b.dataset.id===id);
+  const li=a=>a.length?`<ul>${a.map(x=>`<li><span class="dot ${n.hub?'ok':n.s||''}"></span><span>${esc(x)}</span></li>`).join('')}</ul>`:'<span class="tm">Nothing open.</span>';
+  const lo=a=>a.length?`<ul>${a.map(x=>`<li><span class="dot warn"></span><span>${esc(x)}</span></li>`).join('')}</ul>`:'<span class="tm">Nothing open.</span>';
+  card.innerHTML=`<h2>${esc(n.t)}</h2><p class="one">${esc(n.one)}</p><dl><dt>Where</dt><dd>${n.where}</dd><dt>${n.hub?'Sides':'Live'}</dt><dd>${li(n.live)}</dd><dt>${n.hub?'Rule':'Open'}</dt><dd>${lo(n.open)}</dd></dl>`;
+  draw();
+}
+function draw(){
+  const r=map.getBoundingClientRect(),hub=document.getElementById('n-hub').getBoundingClientRect();
+  svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
+  const cx=hub.left-r.left+hub.width/2,cy=hub.top-r.top+hub.height/2;
+  svg.innerHTML=NODES.filter(n=>!n.hub).map(n=>{const b=document.getElementById('n-'+n.id).getBoundingClientRect();return `<line class="${n.id===cur?'on':''}" x1="${cx}" y1="${cy}" x2="${b.left-r.left+b.width/2}" y2="${b.top-r.top+b.height/2}"/>`}).join('');
+}
+map.addEventListener('click',e=>{const b=e.target.closest('.node');if(b)show(b.dataset.id)});
+const ro=new ResizeObserver(draw);ro.observe(map);
+
+/* Needs you */
+const OPTS=['Yes','No','Later'];
+document.getElementById('needs').innerHTML=NEEDS.map(x=>`<article class="tk" id="q-${x.id}"><h3><span class="st wait">Question ${x.n}</span>${esc(x.t)}</h3><div class="rec"><b>Recommended:</b> ${esc(x.rec)}</div><p>${esc(x.q)}${x.link?' '+L('Open the pull request',x.link):''}</p><div class="pick" role="radiogroup" aria-label="Your answer to question ${x.n}">${(x.opts||OPTS).map((o,i)=>`<label><input type="radio" name="a-${x.id}" id="a-${x.id}-${i}" value="${esc(o)}" disabled>${esc(o)}</label>`).join('')}</div><textarea id="note-${x.id}" placeholder="Note for Claude (optional)" aria-label="Note for question ${x.n}" disabled></textarea><p class="sv" id="sv-${x.id}"></p></article>`).join('');
+document.getElementById('nNeeds').textContent=NEEDS.length;
+document.getElementById('mWait').textContent=NEEDS.length+' questions need you';
+
+/* Work */
+const ST={done:'Done',prog:'In progress',wait:'Waiting',drop:'Dropped'};
+let f='all';
+function work(){
+  const c=k=>WORK.filter(w=>k==='all'||w.s===k).length;
+  document.getElementById('wsum').innerHTML=['all','prog','wait','done','drop'].map(k=>`<button data-f="${k}" aria-pressed="${k===f}">${k==='all'?'All':ST[k]} · ${c(k)}</button>`).join('');
+  document.getElementById('work').innerHTML=WORK.filter(w=>f==='all'||w.s===f).map(w=>`<article class="tk"><h3><span class="st ${w.s}">${ST[w.s]}</span>${esc(w.t)}</h3>${w.d?`<p class="tm">${esc(w.d)} 2026</p>`:''}<p>${esc(w.w)}</p></article>`).join('');
+}
+document.getElementById('wsum').addEventListener('click',e=>{const b=e.target.closest('button');if(b){f=b.dataset.f;work()}});
+work();
+
+/* Records */
+const rows=(id,a,html)=>document.getElementById(id).innerHTML=a.map(r=>`<tr>${r.map((c,i)=>`<td>${html&&i===1?c:esc(c)}</td>`).join('')}</tr>`).join('');
+rows('places',PLACES,true);rows('decisions',DECISIONS);rows('releases',RELEASES);
+
+/* Answers: one db document per question, answers/<id> = {choice, note, at} */
+let db=null;const st=document.getElementById('dbState');
+const when=t=>{try{return new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return ''}};
+function paint(id,d){
+  const art=document.getElementById('q-'+id);if(!art)return;
+  const note=document.getElementById('note-'+id);
+  for(const i of art.querySelectorAll('input'))i.checked=!!d&&i.value===d.choice;
+  if(document.activeElement!==note)note.value=d&&d.note||'';
+  art.classList.toggle('answered',!!(d&&d.choice));
+  const sv=document.getElementById('sv-'+id);sv.className='sv'+(d&&d.at?' ok':'');sv.textContent=d&&d.at?'Saved '+when(d.at):'';
+}
+const timers={};
+async function save(id){
+  const art=document.getElementById('q-'+id),c=art.querySelector('input:checked');
+  const data={choice:c?c.value:'',note:document.getElementById('note-'+id).value.slice(0,2000),at:new Date().toISOString()};
+  const sv=document.getElementById('sv-'+id);sv.className='sv';sv.textContent='Saving…';
+  try{await db.doc('answers/'+id).set(data);sv.className='sv ok';sv.textContent='Saved '+when(data.at);art.classList.toggle('answered',!!data.choice)}
+  catch(e){sv.textContent='Not saved: you may not have permission. Answer in chat instead.'}
+}
+const needs=document.getElementById('needs');
+needs.addEventListener('change',e=>{const n=e.target.name;if(db&&n&&n.startsWith('a-'))save(n.slice(2))});
+needs.addEventListener('input',e=>{const id=e.target.id;if(db&&id.startsWith('note-')){const q=id.slice(5);clearTimeout(timers[q]);timers[q]=setTimeout(()=>save(q),700)}});
+const giveUp=setTimeout(()=>{if(!db)st.textContent='Answers can\'t be saved in this view. Open the map on claude.ai while signed in, or answer in chat.'},10000);
+(async()=>{
+  try{db=await window.claude?.use?.('db')}catch(e){db=null}
+  if(!db){clearTimeout(giveUp);st.textContent='Answers can\'t be saved in this view. Open the map on claude.ai while signed in, or answer in chat.';return}
+  db.collection('answers').onSnapshot(snap=>{
+    clearTimeout(giveUp);st.textContent='Your answers save here.';
+    for(const el of needs.querySelectorAll('input,textarea'))el.disabled=false;
+    const got={};for(const d of snap.docs)got[d.id]=d.data();
+    for(const q of NEEDS)paint(q.id,got[q.id]);
+    const left=NEEDS.filter(q=>!(got[q.id]&&got[q.id].choice)).length;
+    document.getElementById('nNeeds').textContent=left||'';
+    document.getElementById('mWait').textContent=left?left+' questions need you':'All questions answered';
+  },()=>{st.textContent='Couldn\'t load saved answers. Answer in chat instead.'});
+})();
+
+/* Tabs on the hash */
+function route(){
+  const p=['map','needs','work','records'].includes(location.hash.slice(1))?location.hash.slice(1):'map';
+  for(const s of document.querySelectorAll('.page'))s.hidden=s.id!=='p-'+p;
+  for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.dataset.p===p),a.dataset.p===p&&a.setAttribute('aria-current','page');
+  if(p==='map')draw();
+}
+addEventListener('hashchange',route);
+show('hub');route();
+}
+</script>
+</body>
+</html>
